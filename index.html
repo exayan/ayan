@@ -1,0 +1,3171 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Sparc Club — Where Ambition Meets Culture</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            charcoal: '#121215',
+            graphite: '#18181C',
+            alabaster: '#F3EFE6',
+            alabasterDark: '#E6E0D2',
+            ember: '#FF4D1C',
+            gold: '#D99B52',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #09090B;
+      --bg-charcoal: #121215;
+      --bg-alabaster: #F3EFE6;
+      --accent-ember: #FF4D1C;
+      --accent-gold: #D99B52;
+      --hairline-dark: rgba(255, 255, 255, 0.09);
+      --hairline-light: rgba(9, 9, 11, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F5F5F7;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF4D1C;
+    }
+
+    /* Hairline Borders */
+    .hairline-dark {
+      border-color: var(--hairline-dark);
+    }
+    .hairline-light {
+      border-color: var(--hairline-light);
+    }
+
+    /* Subtle Fixed Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.038;
+      mix-blend-mode: overlay;
+    }
+
+    /* Preloader Curtain Split */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: all;
+      display: flex;
+      flex-direction: column;
+    }
+    .preloader-curtain {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 50.5%;
+      background: #09090B;
+      transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
+    }
+    .preloader-curtain-top {
+      top: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .preloader-curtain-bottom {
+      bottom: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    #preloader.is-complete .preloader-curtain-top {
+      transform: translateY(-102%);
+    }
+    #preloader.is-complete .preloader-curtain-bottom {
+      transform: translateY(102%);
+    }
+    #preloader.is-complete .preloader-center {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    #preloader.is-hidden {
+      pointer-events: none;
+      visibility: hidden;
+    }
+    .preloader-center {
+      position: relative;
+      z-index: 2;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* SVG Emblem Path Draw */
+    .spark-draw-path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawSpark 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawSpark {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Custom Magnetic Cursor (Desktop Fine Pointer Only) */
+    @media (pointer: fine) {
+      body.has-custom-cursor,
+      body.has-custom-cursor a,
+      body.has-custom-cursor button,
+      body.has-custom-cursor [data-cursor] {
+        cursor: none;
+      }
+    }
+    @media (pointer: coarse) {
+      #cursor-dot,
+      #cursor-ring {
+        display: none !important;
+      }
+    }
+    #cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      background-color: #FF4D1C;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+    #cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 9997;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        width 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.28s ease,
+        border-color 0.28s ease;
+      backdrop-filter: blur(2px);
+    }
+    #cursor-ring.is-pill {
+      width: 92px;
+      height: 34px;
+      background-color: #FF4D1C;
+      border-color: #FF4D1C;
+      box-shadow: 0 10px 30px rgba(255, 77, 28, 0.35);
+    }
+    #cursor-ring.is-hover {
+      width: 54px;
+      height: 54px;
+      border-color: rgba(255, 77, 28, 0.7);
+      background-color: rgba(255, 77, 28, 0.08);
+    }
+    #cursor-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: #09090B;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+    #cursor-ring.is-pill #cursor-label {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Hero Kinetic Split-Text Mask Reveal */
+    .split-line-mask {
+      overflow: hidden;
+      display: block;
+    }
+    .split-line-inner {
+      display: inline-block;
+      transform: translateY(115%) rotate(1.5deg);
+      opacity: 0;
+      transition:
+        transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.9s ease;
+      will-change: transform, opacity;
+    }
+    body.hero-revealed .split-line-inner {
+      transform: translateY(0%) rotate(0deg);
+      opacity: 1;
+    }
+
+    /* Scroll-Scrubbed Manifesto Words */
+    .manifesto-word {
+      display: inline-block;
+      opacity: 0.18;
+      transition: opacity 0.12s linear, color 0.2s ease;
+      will-change: opacity;
+    }
+
+    /* Bento 3D Tilt & Radial Cursor Spotlight */
+    .bento-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+      will-change: transform;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        520px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 77, 28, 0.14),
+        rgba(217, 155, 82, 0.05) 35%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+    .bento-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        340px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 77, 28, 0.75),
+        rgba(217, 155, 82, 0.35) 45%,
+        transparent 80%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .bento-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Section Index HUD */
+    .hud-dot {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hud-item.is-active .hud-bar {
+      width: 24px;
+      background-color: #FF4D1C;
+    }
+    .hud-item.is-active .hud-num {
+      color: #FF4D1C;
+      opacity: 1;
+    }
+
+    /* Ledger Filter Card Transition */
+    .ledger-card {
+      transition:
+        opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.25s ease;
+    }
+    .ledger-card.is-filtered-out {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+      pointer-events: none;
+      display: none;
+    }
+
+    /* Subtle Pulse Rings for Architectural Diagrams */
+    @keyframes slowSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    .animate-slow-spin {
+      transform-origin: center;
+      animation: slowSpin 38s linear infinite;
+    }
+    @keyframes pulseBeacon {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+      50% {
+        transform: scale(1.65);
+        opacity: 0;
+      }
+    }
+    .beacon-ring {
+      animation: pulseBeacon 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    /* Horizontal Showcase Track */
+    #wings-track {
+      will-change: transform;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-[#F5F5F7] selection:bg-ember selection:text-obsidian">
+
+  <!-- =========================================================
+       SVG FILM GRAIN OVERLAY
+  ========================================================= -->
+  <svg class="film-grain" aria-hidden="true">
+    <filter id="sparc-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#sparc-noise)" />
+  </svg>
+
+  <!-- =========================================================
+       TOP SCROLL PROGRESS BAR (2PX EMBER)
+  ========================================================= -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] bg-white/5 z-[70] pointer-events-none">
+    <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-ember via-gold to-ember transition-[width] duration-75 ease-out"></div>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM MAGNETIC CURSOR & CONTEXT FOLLOWER
+  ========================================================= -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true">
+    <span id="cursor-label">EXPLORE</span>
+  </div>
+
+  <!-- =========================================================
+       0. ANIMATED CURTAIN PRELOADER
+  ========================================================= -->
+  <div id="preloader" role="status" aria-label="Loading The Sparc Club">
+    <div class="preloader-curtain preloader-curtain-top"></div>
+    <div class="preloader-curtain preloader-curtain-bottom"></div>
+
+    <div class="preloader-center px-6 text-center">
+      <!-- Custom SVG Spark Emblem Path-Draw -->
+      <div class="relative w-20 h-20 mb-7 flex items-center justify-center">
+        <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
+          <!-- Outer architectural octagon ring -->
+          <polygon
+            points="50,4 82,18 96,50 82,82 50,96 18,82 4,50 18,18"
+            fill="none"
+            stroke="rgba(255,255,255,0.14)"
+            stroke-width="1"
+          />
+          <!-- Animated 4-point celestial spark path -->
+          <path
+            class="spark-draw-path"
+            d="M50 10 C52 36, 64 48, 90 50 C64 52, 52 64, 50 90 C48 64, 36 52, 10 50 C36 48, 48 36, 50 10 Z"
+            fill="none"
+            stroke="#FF4D1C"
+            stroke-width="1.75"
+            stroke-linejoin="round"
+          />
+          <circle cx="50" cy="50" r="3.2" fill="#D99B52" />
+        </svg>
+      </div>
+
+      <div class="font-mono text-[11px] tracking-[0.28em] uppercase text-white/50 mb-2">
+        THE SPARC CLUB &bull; SANCTUARY
+      </div>
+      <div class="flex items-baseline gap-1 font-mono text-3xl sm:text-4xl font-medium tracking-tight text-white">
+        <span id="preloader-counter">000</span>
+        <span class="text-sm text-ember">%</span>
+      </div>
+      <div class="w-44 h-[1px] bg-white/10 mt-5 overflow-hidden rounded-full">
+        <div id="preloader-bar" class="h-full w-0 bg-ember transition-all duration-100 ease-out"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FIXED ARCHITECTURAL HEADER NAVIGATION
+  ========================================================= -->
+  <header id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-white/[0.08] bg-obsidian/70 backdrop-blur-xl">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-18 sm:h-20 flex items-center justify-between">
+      <!-- Brand Wordmark & Custom Emblem -->
+      <a href="#hero" data-magnetic class="group flex items-center gap-3.5 py-2 focus:outline-none">
+        <span class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center group-hover:border-ember/70 transition-colors">
+          <svg viewBox="0 0 40 40" class="w-4 h-4">
+            <path
+              d="M20 4 C21 15, 25 19, 36 20 C25 21, 21 25, 20 36 C19 25, 15 21, 4 20 C15 19, 19 15, 20 4 Z"
+              fill="#FF4D1C"
+            />
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-sans font-semibold tracking-[0.22em] text-xs sm:text-sm text-white uppercase">
+            THE SPARC CLUB
+          </span>
+          <span class="font-mono text-[9px] tracking-[0.2em] text-white/40 hidden sm:inline">
+            EST. MMXXVI &bull; PRIVATE MEMBERS
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Primary">
+        <a href="#manifesto" data-magnetic class="font-mono text-xs tracking-[0.16em] uppercase text-white/65 hover:text-white transition-colors py-2">
+          01 / Ethos
+        </a>
+        <a href="#wings" data-magnetic class="font-mono text-xs tracking-[0.16em] uppercase text-white/65 hover:text-white transition-colors py-2">
+          02 / The Four Wings
+        </a>
+        <a href="#experience" data-magnetic class="font-mono text-xs tracking-[0.16em] uppercase text-white/65 hover:text-white transition-colors py-2">
+          03 / Architecture
+        </a>
+        <a href="#ledger" data-magnetic class="font-mono text-xs tracking-[0.16em] uppercase text-white/65 hover:text-white transition-colors py-2">
+          04 / Weekly Ledger
+        </a>
+        <a href="#membership" data-magnetic class="font-mono text-xs tracking-[0.16em] uppercase text-white/65 hover:text-white transition-colors py-2">
+          05 / Membership
+        </a>
+      </nav>
+
+      <!-- Header Right Actions -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button
+          type="button"
+          data-open-modal="tour"
+          data-magnetic
+          class="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/15 font-mono text-[11px] tracking-[0.15em] uppercase text-white/80 hover:border-white/40 hover:text-white transition-all"
+        >
+          Private Tour
+        </button>
+
+        <button
+          type="button"
+          data-open-modal="apply"
+          data-magnetic
+          data-cursor="APPLY"
+          class="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-ember text-obsidian font-mono text-[11px] font-medium tracking-[0.15em] uppercase hover:bg-[#ff6238] transition-all shadow-[0_0_25px_rgba(255,77,28,0.28)]"
+        >
+          <span>Apply</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-obsidian"></span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="lg:hidden w-10 h-10 rounded-full border border-white/15 flex flex-col items-center justify-center gap-1.5 text-white hover:border-ember transition-colors"
+        >
+          <span class="w-4 h-[1.5px] bg-current transition-transform duration-300" id="burger-top"></span>
+          <span class="w-4 h-[1.5px] bg-current transition-transform duration-300" id="burger-bot"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Fullscreen Drawer -->
+    <div
+      id="mobile-drawer"
+      class="lg:hidden fixed inset-x-0 top-[72px] bg-obsidian/98 backdrop-blur-2xl border-b border-white/10 px-6 py-8 hidden flex-col gap-5 z-40"
+    >
+      <a href="#manifesto" class="mobile-nav-link flex items-center justify-between py-2 border-b border-white/10 font-serif italic text-3xl text-white">
+        <span>The Ethos</span>
+        <span class="font-mono not-italic text-xs text-ember">01</span>
+      </a>
+      <a href="#wings" class="mobile-nav-link flex items-center justify-between py-2 border-b border-white/10 font-serif italic text-3xl text-white">
+        <span>The Four Wings</span>
+        <span class="font-mono not-italic text-xs text-ember">02</span>
+      </a>
+      <a href="#experience" class="mobile-nav-link flex items-center justify-between py-2 border-b border-white/10 font-serif italic text-3xl text-white">
+        <span>The Experience</span>
+        <span class="font-mono not-italic text-xs text-ember">03</span>
+      </a>
+      <a href="#ledger" class="mobile-nav-link flex items-center justify-between py-2 border-b border-white/10 font-serif italic text-3xl text-white">
+        <span>Weekly Ledger</span>
+        <span class="font-mono not-italic text-xs text-ember">04</span>
+      </a>
+      <a href="#membership" class="mobile-nav-link flex items-center justify-between py-2 border-b border-white/10 font-serif italic text-3xl text-white">
+        <span>Membership Tiers</span>
+        <span class="font-mono not-italic text-xs text-ember">05</span>
+      </a>
+      <div class="pt-3 flex flex-col sm:flex-row gap-3">
+        <button
+          type="button"
+          data-open-modal="apply"
+          class="w-full py-3.5 rounded-full bg-ember text-obsidian font-mono text-xs font-medium tracking-[0.16em] uppercase"
+        >
+          Request Founding Dossier
+        </button>
+        <button
+          type="button"
+          data-open-modal="tour"
+          class="w-full py-3.5 rounded-full border border-white/20 text-white font-mono text-xs tracking-[0.16em] uppercase"
+        >
+          Schedule Private Tour
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       FIXED RIGHT-SIDE SECTION INDEX HUD (01–06)
+  ========================================================= -->
+  <aside
+    id="section-hud"
+    aria-label="Section Navigation"
+    class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-4 mix-blend-difference"
+  >
+    <a href="#hero" data-hud-target="hero" class="hud-item group flex items-center gap-3 py-1">
+      <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-white/0 group-hover:text-white/80 transition-all">Sanctuary</span>
+      <span class="hud-bar w-3 h-[1px] bg-white/35 transition-all"></span>
+      <span class="hud-num font-mono text-[10px] text-white/45">01</span>
+    </a>
+    <a href="#manifesto" data-hud-target="manifesto" class="hud-item group flex items-center gap-3 py-1">
+      <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-white/0 group-hover:text-white/80 transition-all">Manifesto</span>
+      <span class="hud-bar w-3 h-[1px] bg-white/35 transition-all"></span>
+      <span class="hud-num font-mono text-[10px] text-white/45">02</span>
+    </a>
+    <a href="#wings" data-hud-target="wings" class="hud-item group flex items-center gap-3 py-1">
+      <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-white/0 group-hover:text-white/80 transition-all">Four Wings</span>
+      <span class="hud-bar w-3 h-[1px] bg-white/35 transition-all"></span>
+      <span class="hud-num font-mono text-[10px] text-white/45">03</span>
+    </a>
+    <a href="#experience" data-hud-target="experience" class="hud-item group flex items-center gap-3 py-1">
+      <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-white/0 group-hover:text-white/80 transition-all">Experience</span>
+      <span class="hud-bar w-3 h-[1px] bg-white/35 transition-all"></span>
+      <span class="hud-num font-mono text-[10px] text-white/45">04</span>
+    </a>
+    <a href="#ledger" data-hud-target="ledger" class="hud-item group flex items-center gap-3 py-1">
+      <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-white/0 group-hover:text-white/80 transition-all">Ledger</span>
+      <span class="hud-bar w-3 h-[1px] bg-white/35 transition-all"></span>
+      <span class="hud-num font-mono text-[10px] text-white/45">05</span>
+    </a>
+    <a href="#membership" data-hud-target="membership" class="hud-item group flex items-center gap-3 py-1">
+      <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-white/0 group-hover:text-white/80 transition-all">Membership</span>
+      <span class="hud-bar w-3 h-[1px] bg-white/35 transition-all"></span>
+      <span class="hud-num font-mono text-[10px] text-white/45">06</span>
+    </a>
+  </aside>
+
+  <main>
+    <!-- =========================================================
+         SECTION 01: FULL-VIEWPORT HERO WITH GENERATIVE CANVAS
+    ========================================================= -->
+    <section
+      id="hero"
+      data-section="hero"
+      class="relative min-h-screen w-full flex flex-col justify-between pt-28 pb-8 sm:pb-12 overflow-hidden bg-obsidian border-b hairline-dark"
+    >
+      <!-- Interactive Generative Ember & Constellation Canvas -->
+      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+      <!-- Architectural Vignette & Radial Depth Glow -->
+      <div
+        class="absolute inset-0 pointer-events-none z-[1]"
+        style="background: radial-gradient(circle at 50% 42%, rgba(255,77,28,0.09) 0%, rgba(9,9,11,0.45) 55%, #09090B 95%);"
+      ></div>
+
+      <!-- Parallax Architectural Grid Lines -->
+      <div id="hero-parallax-grid" class="absolute inset-0 pointer-events-none z-[1] opacity-35">
+        <div class="max-w-[1440px] mx-auto h-full grid grid-cols-4 lg:grid-cols-6 border-x hairline-dark">
+          <div class="border-r hairline-dark h-full"></div>
+          <div class="border-r hairline-dark h-full"></div>
+          <div class="border-r hairline-dark h-full"></div>
+          <div class="border-r hairline-dark h-full hidden lg:block"></div>
+          <div class="border-r hairline-dark h-full hidden lg:block"></div>
+        </div>
+      </div>
+
+      <!-- Top Hero Status Bar -->
+      <div class="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <!-- Live Founding Status Badge -->
+          <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-charcoal/90 border border-white/12 backdrop-blur-md">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="beacon-ring absolute inline-flex h-full w-full rounded-full bg-ember"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-ember"></span>
+            </span>
+            <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-white/85">
+              FOUNDING COHORT &bull; <span class="text-gold">42 OF 150 SEATS</span> REMAINING
+            </span>
+          </div>
+
+          <!-- Architectural Coordinates -->
+          <div class="hidden sm:flex items-center gap-4 font-mono text-[11px] tracking-[0.16em] text-white/45 uppercase">
+            <span>40.7411&deg; N, 74.0060&deg; W</span>
+            <span class="text-white/20">|</span>
+            <span>48,000 SQ. FT. SANCTUARY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Kinetic Split-Text Headline & Dual Magnetic CTAs -->
+      <div id="hero-content-layer" class="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 my-auto py-12 sm:py-16">
+        <div class="max-w-5xl">
+          <p class="font-mono text-xs sm:text-sm tracking-[0.26em] uppercase text-gold mb-6 flex items-center gap-3">
+            <span class="w-8 h-[1px] bg-gold/60"></span>
+            <span>PRIVATE ATHLETIC, THERMAL &amp; CULTURAL CLUB</span>
+          </p>
+
+          <h1 class="font-sans font-semibold tracking-[-0.035em] leading-[0.94] text-[2.85rem] sm:text-6xl md:text-7xl lg:text-[6.2rem] xl:text-[6.9rem] uppercase text-white">
+            <span class="split-line-mask">
+              <span class="split-line-inner" style="transition-delay: 0.08s;">WHERE</span>
+            </span>
+            <span class="split-line-mask">
+              <span class="split-line-inner" style="transition-delay: 0.2s;">
+                <span class="font-serif italic font-normal text-ember tracking-[-0.01em] pr-2">Ambition</span>
+                MEETS
+              </span>
+            </span>
+            <span class="split-line-mask">
+              <span class="split-line-inner" style="transition-delay: 0.32s;">
+                CULTURE<span class="text-gold">.</span>
+              </span>
+            </span>
+          </h1>
+
+          <div class="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <p class="lg:col-span-6 text-base sm:text-lg text-white/65 font-light leading-relaxed max-w-xl">
+              An architectural sanctuary engineered for founders, artists, and relentless builders. Championship padel courts, subterranean contrast hydrotherapy, analog listening rooms, and a wood-fired supper club under one roof.
+            </p>
+
+            <!-- Magnetic Dual CTAs -->
+            <div class="lg:col-span-6 flex flex-wrap items-center gap-4 lg:justify-end">
+              <button
+                type="button"
+                data-open-modal="apply"
+                data-magnetic
+                data-cursor="APPLY"
+                class="group relative inline-flex items-center gap-4 px-7 py-4 rounded-full bg-ember text-obsidian font-mono text-xs font-medium tracking-[0.18em] uppercase overflow-hidden transition-transform hover:scale-[1.02]"
+              >
+                <span class="relative z-10">Apply for Membership</span>
+                <svg class="w-4 h-4 relative z-10 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <a
+                href="#wings"
+                data-magnetic
+                data-cursor="EXPLORE"
+                class="group inline-flex items-center gap-3 px-7 py-4 rounded-full border border-white/20 bg-charcoal/50 backdrop-blur-md text-white font-mono text-xs tracking-[0.18em] uppercase hover:border-gold hover:text-gold transition-colors"
+              >
+                <span>Explore The Wings</span>
+                <span class="font-serif italic text-base leading-none">&darr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Hero Architectural Telemetry Footer -->
+      <div class="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="pt-6 border-t hairline-dark flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.15em] text-white/45 uppercase">
+          <div class="flex items-center gap-6">
+            <span>01 / CHAMPIONSHIP PADEL</span>
+            <span class="hidden sm:inline">02 / CONTRAST THERMAL</span>
+            <span class="hidden md:inline">03 / ANALOG ATELIER</span>
+            <span class="hidden lg:inline">04 / HEARTH SUPPER CLUB</span>
+          </div>
+          <div class="flex items-center gap-2 text-white/70">
+            <span>SCROLL TO DESCEND</span>
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-ember animate-bounce"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCROLL-VELOCITY-REACTIVE DUAL INFINITE MARQUEE
+    ========================================================= -->
+    <section aria-label="Club Disciplines Ticker" class="relative py-5 sm:py-6 bg-charcoal border-b hairline-dark overflow-hidden select-none">
+      <!-- Track 1: Moves Left -->
+      <div class="overflow-hidden whitespace-nowrap mb-3">
+        <div id="marquee-track-1" class="inline-flex items-center gap-8 will-change-transform">
+          <span class="font-sans text-sm sm:text-base font-medium tracking-[0.22em] uppercase text-white/85">
+            CHAMPIONSHIP PADEL <span class="text-ember mx-3">&bull;</span>
+            CONTRAST HYDROTHERAPY <span class="text-gold mx-3">&bull;</span>
+            LISTENING LOUNGE <span class="text-ember mx-3">&bull;</span>
+            WOOD-FIRED SUPPER CLUB <span class="text-gold mx-3">&bull;</span>
+            CREATIVE ATELIER <span class="text-ember mx-3">&bull;</span>
+          </span>
+          <span class="font-sans text-sm sm:text-base font-medium tracking-[0.22em] uppercase text-white/85" aria-hidden="true">
+            CHAMPIONSHIP PADEL <span class="text-ember mx-3">&bull;</span>
+            CONTRAST HYDROTHERAPY <span class="text-gold mx-3">&bull;</span>
+            LISTENING LOUNGE <span class="text-ember mx-3">&bull;</span>
+            WOOD-FIRED SUPPER CLUB <span class="text-gold mx-3">&bull;</span>
+            CREATIVE ATELIER <span class="text-ember mx-3">&bull;</span>
+          </span>
+          <span class="font-sans text-sm sm:text-base font-medium tracking-[0.22em] uppercase text-white/85" aria-hidden="true">
+            CHAMPIONSHIP PADEL <span class="text-ember mx-3">&bull;</span>
+            CONTRAST HYDROTHERAPY <span class="text-gold mx-3">&bull;</span>
+            LISTENING LOUNGE <span class="text-ember mx-3">&bull;</span>
+            WOOD-FIRED SUPPER CLUB <span class="text-gold mx-3">&bull;</span>
+            CREATIVE ATELIER <span class="text-ember mx-3">&bull;</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Track 2: Moves Right (Editorial Serif) -->
+      <div class="overflow-hidden whitespace-nowrap">
+        <div id="marquee-track-2" class="inline-flex items-center gap-8 will-change-transform">
+          <span class="font-serif italic text-xl sm:text-2xl tracking-[0.06em] text-white/55">
+            4&deg;C Glacial Plunges <span class="text-ember not-italic mx-3">/</span>
+            92&deg;C Cedar Saunas <span class="text-gold not-italic mx-3">/</span>
+            Acoustic Vinyl Salon <span class="text-ember not-italic mx-3">/</span>
+            Biometric Recovery Lab <span class="text-gold not-italic mx-3">/</span>
+            Private Rooftop Terrace <span class="text-ember not-italic mx-3">/</span>
+          </span>
+          <span class="font-serif italic text-xl sm:text-2xl tracking-[0.06em] text-white/55" aria-hidden="true">
+            4&deg;C Glacial Plunges <span class="text-ember not-italic mx-3">/</span>
+            92&deg;C Cedar Saunas <span class="text-gold not-italic mx-3">/</span>
+            Acoustic Vinyl Salon <span class="text-ember not-italic mx-3">/</span>
+            Biometric Recovery Lab <span class="text-gold not-italic mx-3">/</span>
+            Private Rooftop Terrace <span class="text-ember not-italic mx-3">/</span>
+          </span>
+          <span class="font-serif italic text-xl sm:text-2xl tracking-[0.06em] text-white/55" aria-hidden="true">
+            4&deg;C Glacial Plunges <span class="text-ember not-italic mx-3">/</span>
+            92&deg;C Cedar Saunas <span class="text-gold not-italic mx-3">/</span>
+            Acoustic Vinyl Salon <span class="text-ember not-italic mx-3">/</span>
+            Biometric Recovery Lab <span class="text-gold not-italic mx-3">/</span>
+            Private Rooftop Terrace <span class="text-ember not-italic mx-3">/</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 02: SCROLL-SCRUBBED WORD-BY-WORD MANIFESTO
+         (Warm Alabaster Editorial Contrast Section)
+    ========================================================= -->
+    <section
+      id="manifesto"
+      data-section="manifesto"
+      class="relative py-24 sm:py-32 lg:py-44 bg-alabaster text-obsidian border-b hairline-light"
+    >
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Editorial Top Meta -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-12 sm:mb-16 border-b hairline-light">
+          <div class="flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-obsidian/60">
+            <span class="w-2 h-2 rounded-full bg-ember"></span>
+            <span>02 / THE SPARC MANIFESTO</span>
+          </div>
+          <span class="font-mono text-xs tracking-[0.18em] uppercase text-obsidian/50">
+            ARCHITECTURAL THESIS &bull; NO NOISE, ONLY SIGNAL
+          </span>
+        </div>
+
+        <!-- Scroll-Scrubbed Word-by-Word Reveal Statement -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-3">
+            <!-- Bespoke Architectural Seal SVG -->
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-obsidian/15 flex items-center justify-center relative">
+              <svg viewBox="0 0 120 120" class="w-full h-full animate-slow-spin">
+                <defs>
+                  <path id="manifestoCirclePath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+                </defs>
+                <text fill="#09090B" font-family="JetBrains Mono, monospace" font-size="7.2" letter-spacing="2.8">
+                  <textPath href="#manifestoCirclePath">
+                    RITUAL &bull; DISCIPLINE &bull; DIALOGUE &bull;
+                  </textPath>
+                </text>
+              </svg>
+              <svg viewBox="0 0 40 40" class="w-7 h-7 absolute">
+                <path
+                  d="M20 4 C21 15, 25 19, 36 20 C25 21, 21 25, 20 36 C19 25, 15 21, 4 20 C15 19, 19 15, 20 4 Z"
+                  fill="#FF4D1C"
+                />
+              </svg>
+            </div>
+            <p class="mt-5 font-mono text-[11px] leading-relaxed tracking-[0.12em] uppercase text-obsidian/60">
+              Capped intentionally at 150 founding members to preserve intimacy, court availability, and unhurried dialogue.
+            </p>
+          </div>
+
+          <div class="lg:col-span-9">
+            <h2
+              id="manifesto-text"
+              class="font-serif text-3xl sm:text-5xl md:text-[3.35rem] lg:text-[3.85rem] leading-[1.14] tracking-[-0.015em] font-medium text-obsidian"
+            >
+              Modern life fractures our attention across noisy feeds and sterile gyms. The Sparc Club restores the ancient rhythm of the polis—where fierce athletic competition on glass padel courts flows seamlessly into thermal recovery, analog vinyl dialogue, and candlelit suppers with peers who build things that endure.
+            </h2>
+
+            <div class="mt-12 sm:mt-16 pt-8 border-t hairline-light grid grid-cols-1 sm:grid-cols-3 gap-8">
+              <div>
+                <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-ember mb-2">I. KINETIC RIGOR</div>
+                <p class="text-sm text-obsidian/70 leading-relaxed">
+                  World-tour spec panoramic padel courts and sports-science diagnostics calibrated for peak longevity.
+                </p>
+              </div>
+              <div>
+                <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-ember mb-2">II. THERMAL STILLNESS</div>
+                <p class="text-sm text-obsidian/70 leading-relaxed">
+                  Subterranean basalt bathhouse uniting 4&deg;C cold immersion, Finnish cedar heat, and breathwork.
+                </p>
+              </div>
+              <div>
+                <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-ember mb-2">III. CULTURAL SALON</div>
+                <p class="text-sm text-obsidian/70 leading-relaxed">
+                  Off-the-record founder roundtables, hi-fi listening sessions, and seasonal wood-fired gastronomy.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 03: STICKY HORIZONTAL SCROLL SHOWCASE ('THE FOUR WINGS')
+    ========================================================= -->
+    <section id="wings" data-section="wings" class="relative bg-obsidian border-b hairline-dark">
+      <!-- Tall Scroll Scrubbing Wrapper on Desktop -->
+      <div id="wings-scroll-wrapper" class="relative lg:h-[340vh]">
+        <div class="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-between py-20 lg:py-24 overflow-hidden">
+          <!-- Section Header & Controls -->
+          <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 mb-8">
+            <div class="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <div class="font-mono text-xs tracking-[0.2em] uppercase text-ember mb-3">
+                  03 / ARCHITECTURAL BLUEPRINT
+                </div>
+                <h2 class="font-sans text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] text-white">
+                  THE FOUR <span class="font-serif italic font-normal text-gold">Wings</span>
+                </h2>
+              </div>
+
+              <!-- Prev / Next & Wing Progress Indicator -->
+              <div class="flex items-center gap-4">
+                <div class="font-mono text-xs tracking-[0.18em] text-white/60 mr-2">
+                  <span id="wing-current-index" class="text-white font-medium">01</span> / 04
+                </div>
+                <button
+                  id="wings-prev-btn"
+                  type="button"
+                  aria-label="Previous Wing"
+                  data-magnetic
+                  class="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-white hover:border-ember hover:text-ember transition-colors"
+                >
+                  &larr;
+                </button>
+                <button
+                  id="wings-next-btn"
+                  type="button"
+                  aria-label="Next Wing"
+                  data-magnetic
+                  class="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-white hover:border-ember hover:text-ember transition-colors"
+                >
+                  &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Horizontal Progress Rail -->
+            <div class="w-full h-[1px] bg-white/10 mt-6 overflow-hidden">
+              <div id="wings-progress-bar" class="h-full w-1/4 bg-ember transition-all duration-150"></div>
+            </div>
+          </div>
+
+          <!-- Horizontal Sliding Track -->
+          <div class="w-full overflow-hidden px-5 sm:px-8 lg:px-12 my-auto">
+            <div
+              id="wings-track"
+              data-cursor="DRAG"
+              class="flex flex-col lg:flex-row gap-6 lg:gap-8 select-none"
+            >
+              <!-- WING 01: THE ARENA -->
+              <article class="wing-card flex-shrink-0 w-full lg:w-[760px] xl:w-[840px] rounded-2xl bg-charcoal border hairline-dark p-6 sm:p-8 lg:p-10 flex flex-col justify-between group hover:border-ember/40 transition-colors">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+                  <!-- Left Info -->
+                  <div class="md:col-span-6 flex flex-col justify-between h-full">
+                    <div>
+                      <div class="flex items-center justify-between font-mono text-xs tracking-[0.18em] text-ember mb-4">
+                        <span>WING 01</span>
+                        <span>LEVEL B1 &amp; ATRIUM</span>
+                      </div>
+                      <h3 class="font-sans text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-2">
+                        THE ARENA
+                      </h3>
+                      <p class="font-serif italic text-xl text-gold mb-4">
+                        Padel, Pickleball &amp; Performance Lab
+                      </p>
+                      <p class="text-sm text-white/65 leading-relaxed mb-6">
+                        Four double-height panoramic glass padel courts engineered with anti-glare acoustic trusses, paired with a biomechanics &amp; VO2 diagnostics studio led by Olympic conditioning coaches.
+                      </p>
+                    </div>
+
+                    <div class="space-y-2.5 pt-4 border-t hairline-dark font-mono text-[11px] text-white/75">
+                      <div class="flex justify-between">
+                        <span class="text-white/45">CEILING CLEARANCE</span>
+                        <span>14.5 METERS</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-white/45">COURT SURFACE</span>
+                        <span>MONDO SUPERCOURT XN</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-white/45">DIAGNOSTICS</span>
+                        <span>DEXA + LACTATE + FORCE</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Right Bespoke Architectural SVG Artwork -->
+                  <div class="md:col-span-6 aspect-[4/3] rounded-xl bg-obsidian border hairline-dark p-4 relative overflow-hidden flex items-center justify-center">
+                    <svg viewBox="0 0 360 270" class="w-full h-full">
+                      <defs>
+                        <linearGradient id="arenaGlow" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#FF4D1C" stop-opacity="0.28" />
+                          <stop offset="100%" stop-color="#D99B52" stop-opacity="0.04" />
+                        </linearGradient>
+                      </defs>
+                      <!-- Architectural grid backdrop -->
+                      <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+                        <line x1="0" y1="45" x2="360" y2="45" />
+                        <line x1="0" y1="90" x2="360" y2="90" />
+                        <line x1="0" y1="135" x2="360" y2="135" />
+                        <line x1="0" y1="180" x2="360" y2="180" />
+                        <line x1="0" y1="225" x2="360" y2="225" />
+                        <line x1="72" y1="0" x2="72" y2="270" />
+                        <line x1="144" y1="0" x2="144" y2="270" />
+                        <line x1="216" y1="0" x2="216" y2="270" />
+                        <line x1="288" y1="0" x2="288" y2="270" />
+                      </g>
+                      <!-- Isometric Padel Court Floor -->
+                      <polygon points="180,55 315,130 180,205 45,130" fill="url(#arenaGlow)" stroke="#FF4D1C" stroke-width="1.5" />
+                      <!-- Court Service Lines -->
+                      <line x1="112.5" y1="92.5" x2="247.5" y2="167.5" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+                      <line x1="247.5" y1="92.5" x2="112.5" y2="167.5" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+                      <!-- Glass Wall Elevation Lines -->
+                      <polyline points="45,130 45,75 180,15 315,75 315,130" fill="none" stroke="rgba(217,155,82,0.55)" stroke-width="1.2" stroke-dasharray="4 3" />
+                      <!-- Center Net -->
+                      <line x1="112" y1="167" x2="248" y2="92" stroke="#D99B52" stroke-width="2" />
+                      <!-- Ball Trajectory Arc -->
+                      <path d="M95 130 Q180 35 262 128" fill="none" stroke="#FF4D1C" stroke-width="1.6" stroke-dasharray="3 3" />
+                      <circle cx="180" cy="83" r="4.5" fill="#FF4D1C" />
+                      <text x="16" y="254" fill="rgba(255,255,255,0.45)" font-family="JetBrains Mono" font-size="9" letter-spacing="2">FIG 01. PANORAMIC COURT AXONOMETRIC</text>
+                    </svg>
+                  </div>
+                </div>
+              </article>
+
+              <!-- WING 02: THE THERMAL SANCTUARY -->
+              <article class="wing-card flex-shrink-0 w-full lg:w-[760px] xl:w-[840px] rounded-2xl bg-charcoal border hairline-dark p-6 sm:p-8 lg:p-10 flex flex-col justify-between group hover:border-gold/40 transition-colors">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+                  <div class="md:col-span-6 flex flex-col justify-between h-full">
+                    <div>
+                      <div class="flex items-center justify-between font-mono text-xs tracking-[0.18em] text-gold mb-4">
+                        <span>WING 02</span>
+                        <span>SUBTERRANEAN VAULT</span>
+                      </div>
+                      <h3 class="font-sans text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-2">
+                        THE THERMAL SANCTUARY
+                      </h3>
+                      <p class="font-serif italic text-xl text-ember mb-4">
+                        Cold Plunge, Contrast Hydrotherapy &amp; Infrared
+                      </p>
+                      <p class="text-sm text-white/65 leading-relaxed mb-6">
+                        Carved from monolithic charred basalt and Hinoki cypress. Move through calibrated thermal circuits alternating 92&deg;C aromatic cedar saunas with 4&deg;C ozone-purified glacial plunge basins.
+                      </p>
+                    </div>
+
+                    <div class="space-y-2.5 pt-4 border-t hairline-dark font-mono text-[11px] text-white/75">
+                      <div class="flex justify-between">
+                        <span class="text-white/45">THERMAL DELTA</span>
+                        <span>4&deg;C COLD / 92&deg;C DRY HEAT</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-white/45">FILTRATION</span>
+                        <span>OZONE + UV-C MINERAL</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-white/45">CHAMBERS</span>
+                        <span>6 CONTRAST + HYPERBARIC</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="md:col-span-6 aspect-[4/3] rounded-xl bg-obsidian border hairline-dark p-4 relative overflow-hidden flex items-center justify-center">
+                    <svg viewBox="0 0 360 270" class="w-full h-full">
+                      <defs>
+                        <radialGradient id="thermalPulse" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" stop-color="#D99B52" stop-opacity="0.35" />
+                          <stop offset="60%" stop-color="#FF4D1C" stop-opacity="0.12" />
+                          <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+                        </radialGradient>
+                      </defs>
+                      <circle cx="180" cy="135" r="110" fill="url(#thermalPulse)" />
+                      <!-- Monolithic Archways -->
+                      <path d="M90 225 L90 125 A90 90 0 0 1 270 125 L270 225" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" />
+                      <path d="M115 225 L115 130 A65 65 0 0 1 245 130 L245 225" fill="none" stroke="#D99B52" stroke-width="1.4" />
+                      <!-- Concentric Hydrotherapy Ripples -->
+                      <ellipse cx="180" cy="185" rx="95" ry="26" fill="none" stroke="rgba(255,77,28,0.65)" stroke-width="1.4" />
+                      <ellipse cx="180" cy="185" rx="66" ry="18" fill="none" stroke="rgba(217,155,82,0.65)" stroke-width="1.2" />
+                      <ellipse cx="180" cy="185" rx="34" ry="9" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="3 2" />
+                      <!-- Vertical Rising Steam Harmonics -->
+                      <path d="M150 165 Q142 135 152 105 T150 55" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+                      <path d="M180 170 Q188 135 178 100 T182 45" fill="none" stroke="#FF4D1C" stroke-width="1.4" />
+                      <path d="M210 165 Q202 135 212 105 T210 55" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+                      <text x="16" y="254" fill="rgba(255,255,255,0.45)" font-family="JetBrains Mono" font-size="9" letter-spacing="2">FIG 02. BASALT BATHHOUSE &amp; RIPPLE FIELD</text>
+                    </svg>
+                  </div>
+                </div>
+              </article>
+
+              <!-- WING 03: THE ATELIER -->
+              <article class="wing-card flex-shrink-0 w-full lg:w-[760px] xl:w-[840px] rounded-2xl bg-charcoal border hairline-dark p-6 sm:p-8 lg:p-10 flex flex-col justify-between group hover:border-ember/40 transition-colors">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+                  <div class="md:col-span-6 flex flex-col justify-between h-full">
+                    <div>
+                      <div class="flex items-center justify-between font-mono text-xs tracking-[0.18em] text-ember mb-4">
+                        <span>WING 03</span>
+                        <span>THIRD FLOOR GALLERY</span>
+                      </div>
+                      <h3 class="font-sans text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-2">
+                        THE ATELIER
+                      </h3>
+                      <p class="font-serif italic text-xl text-gold mb-4">
+                        Analog Listening Room &amp; Studios
+                      </p>
+                      <p class="text-sm text-white/65 leading-relaxed mb-6">
+                        A custom-tuned timber acoustic sanctuary housing bespoke horn loudspeakers, a 4,000-record archive, broadcast podcast suites, and quiet library booths for deep founder focus.
+                      </p>
+                    </div>
+
+                    <div class="space-y-2.5 pt-4 border-t hairline-dark font-mono text-[11px] text-white/75">
+                      <div class="flex justify-between">
+                        <span class="text-white/45">SOUND SYSTEM</span>
+                        <span>CUSTOM TUBE + HORN ARRAY</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-white/45">NOISE FLOOR</span>
+                        <span>NC-15 ISOLATED SHELL</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-white/45">SUITES</span>
+                        <span>4 RECORDING + 18 STUDY BOOTHS</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="md:col-span-6 aspect-[4/3] rounded-xl bg-obsidian border hairline-dark p-4 relative overflow-hidden flex items-center justify-center">
+                    <svg viewBox="0 0 360 270" class="w-full h-full">
+                      <!-- Vinyl / Acoustic Groove Disc -->
+                      <circle cx="135" cy="135" r="88" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+                      <circle cx="135" cy="135" r="72" fill="none" stroke="rgba(217,155,82,0.35)" stroke-width="1" />
+                      <circle cx="135" cy="135" r="56" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+                      <circle cx="135" cy="135" r="40" fill="none" stroke="#FF4D1C" stroke-width="1.4" />
+                      <circle cx="135" cy="135" r="18" fill="#121215" stroke="#D99B52" stroke-width="1.5" />
+                      <circle cx="135" cy="135" r="4" fill="#FF4D1C" />
+                      <!-- Tonearm Geometry -->
+                      <line x1="230" y1="58" x2="178" y2="118" stroke="#D99B52" stroke-width="2" />
+                      <circle cx="230" cy="58" r="7" fill="none" stroke="#FFFFFF" stroke-width="1.4" />
+                      <!-- Acoustic Sine Waveform -->
+                      <path
+                        d="M225 145 Q238 110 250 145 T275 145 T300 145 T325 145"
+                        fill="none"
+                        stroke="#FF4D1C"
+                        stroke-width="1.8"
+                      />
+                      <path
+                        d="M225 162 Q238 142 250 162 T275 162 T300 162 T325 162"
+                        fill="none"
+                        stroke="rgba(255,255,255,0.3)"
+                        stroke-width="1"
+                      />
+                      <text x="16" y="254" fill="rgba(255,255,255,0.45)" font-family="JetBrains Mono" font-size="9" letter-spacing="2">FIG 03. ANALOG HARMONIC &amp; ACOUSTIC BAFFLE</text>
+                    </svg>
+                  </div>
+                </div>
+              </article>
+
+              <!-- WING 04: THE HEARTH -->
+              <article class="wing-card flex-shrink-0 w-full lg:w-[760px] xl:w-[840px] rounded-2xl bg-charcoal border hairline-dark p-6 sm:p-8 lg:p-10 flex flex-col justify-between group hover:border-gold/40 transition-colors">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+                  <div class="md:col-span-6 flex flex-col justify-between h-full">
+                    <div>
+                      <div class="flex items-center justify-between font-mono text-xs tracking-[0.18em] text-gold mb-4">
+                        <span>WING 04</span>
+                        <span>PENTHOUSE &amp; ROOFTOP</span>
+                      </div>
+                      <h3 class="font-sans text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-2">
+                        THE HEARTH
+                      </h3>
+                      <p class="font-serif italic text-xl text-ember mb-4">
+                        Supper Club &amp; Rooftop Terrace
+                      </p>
+                      <p class="text-sm text-white/65 leading-relaxed mb-6">
+                        Centered around a sculptural 18-foot open-flame hearth and wraparound skyline terrace. Serving hyper-seasonal, bio-individual nutrition by day and candlelit tasting menus after dusk.
+                      </p>
+                    </div>
+
+                    <div class="space-y-2.5 pt-4 border-t hairline-dark font-mono text-[11px] text-white/75">
+                      <div class="flex justify-between">
+                        <span class="text-white/45">CULINARY ENGINE</span>
+                        <span>WHITE OAK LIVE-FIRE HEARTH</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-white/45">CELLAR</span>
+                        <span>1,200 LOW-INTERVENTION LABELS</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-white/45">TERRACE</span>
+                        <span>360&deg; SKYLINE OBSERVATORY</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="md:col-span-6 aspect-[4/3] rounded-xl bg-obsidian border hairline-dark p-4 relative overflow-hidden flex items-center justify-center">
+                    <svg viewBox="0 0 360 270" class="w-full h-full">
+                      <!-- Celestial Horizon & Sun/Ember Disc -->
+                      <circle cx="180" cy="135" r="76" fill="none" stroke="rgba(217,155,82,0.35)" stroke-width="1" stroke-dasharray="4 4" />
+                      <circle cx="180" cy="135" r="46" fill="rgba(255,77,28,0.12)" stroke="#FF4D1C" stroke-width="1.5" />
+                      <!-- Architectural Hearth Hood -->
+                      <polygon points="145,42 215,42 238,108 122,108" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.3" />
+                      <!-- Flame Geometry -->
+                      <path
+                        d="M180 122 C194 142, 198 162, 180 174 C162 162, 166 142, 180 122 Z"
+                        fill="#FF4D1C"
+                        opacity="0.85"
+                      />
+                      <path
+                        d="M180 138 C187 150, 189 162, 180 169 C171 162, 173 150, 180 138 Z"
+                        fill="#D99B52"
+                      />
+                      <!-- Table Meridian Line -->
+                      <line x1="48" y1="184" x2="312" y2="184" stroke="#D99B52" stroke-width="1.5" />
+                      <line x1="85" y1="184" x2="85" y2="215" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+                      <line x1="275" y1="184" x2="275" y2="215" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+                      <text x="16" y="254" fill="rgba(255,255,255,0.45)" font-family="JetBrains Mono" font-size="9" letter-spacing="2">FIG 04. LIVE-FIRE HEARTH &amp; TERRACE AXIS</text>
+                    </svg>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Bottom Wing Quick Pills -->
+          <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 mt-8 hidden lg:flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <button type="button" data-wing-jump="0" class="wing-pill px-4 py-1.5 rounded-full border border-ember bg-ember/15 font-mono text-[11px] tracking-[0.14em] text-white uppercase">01. The Arena</button>
+              <button type="button" data-wing-jump="1" class="wing-pill px-4 py-1.5 rounded-full border border-white/10 font-mono text-[11px] tracking-[0.14em] text-white/50 hover:text-white uppercase">02. Thermal Sanctuary</button>
+              <button type="button" data-wing-jump="2" class="wing-pill px-4 py-1.5 rounded-full border border-white/10 font-mono text-[11px] tracking-[0.14em] text-white/50 hover:text-white uppercase">03. The Atelier</button>
+              <button type="button" data-wing-jump="3" class="wing-pill px-4 py-1.5 rounded-full border border-white/10 font-mono text-[11px] tracking-[0.14em] text-white/50 hover:text-white uppercase">04. The Hearth</button>
+            </div>
+            <span class="font-mono text-[11px] tracking-[0.16em] text-white/40 uppercase">
+              CONTINUE SCROLLING TO TRAVERSE WINGS
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 04: 3D PERSPECTIVE TILT & SPOTLIGHT BENTO GRID
+         ('THE EXPERIENCE')
+    ========================================================= -->
+    <section id="experience" data-section="experience" class="relative py-24 sm:py-32 lg:py-40 bg-obsidian border-b hairline-dark">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-20">
+          <div>
+            <div class="font-mono text-xs tracking-[0.2em] uppercase text-ember mb-3">
+              04 / CALIBRATED ECOSYSTEM
+            </div>
+            <h2 class="font-sans text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] text-white">
+              THE <span class="font-serif italic font-normal text-gold">Experience</span>
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-white/60 max-w-md leading-relaxed">
+            Every square foot is choreographed to eliminate friction—from seamless biometric arrival to personalized recovery protocols.
+          </p>
+        </div>
+
+        <!-- Asymmetric 12-Column Architectural Bento Grid -->
+        <div id="stats-trigger-grid" class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
+          <!-- Card 1: Large Feature Card (7 cols) -->
+          <div class="bento-card md:col-span-7 rounded-2xl bg-charcoal border hairline-dark p-7 sm:p-10 flex flex-col justify-between min-h-[320px]">
+            <div class="relative z-10 flex items-start justify-between gap-4">
+              <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ember px-3 py-1 rounded-full bg-ember/10 border border-ember/25">
+                ARCHITECTURAL SCALE
+              </span>
+              <!-- Custom SVG Isometric Cube -->
+              <svg viewBox="0 0 48 48" class="w-10 h-10 text-gold">
+                <polygon points="24,4 42,14 42,34 24,44 6,34 6,14" fill="none" stroke="currentColor" stroke-width="1.3" />
+                <polyline points="6,14 24,24 42,14" fill="none" stroke="currentColor" stroke-width="1.3" />
+                <line x1="24" y1="24" x2="24" y2="44" stroke="#FF4D1C" stroke-width="1.5" />
+              </svg>
+            </div>
+
+            <div class="relative z-10 mt-10">
+              <div class="flex items-baseline gap-2 font-sans font-semibold text-5xl sm:text-6xl lg:text-7xl tracking-tight text-white">
+                <span class="stat-counter" data-target="48000" data-suffix="">0</span>
+                <span class="font-mono text-lg sm:text-xl text-gold font-normal">SQ. FT.</span>
+              </div>
+              <p class="mt-3 text-sm sm:text-base text-white/65 max-w-lg leading-relaxed">
+                Four interconnected vertical levels designed in charred cedar, board-formed concrete, and brushed bronze—offering unmatched spatial generosity per member.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Thermal Delta Card (5 cols) -->
+          <div class="bento-card md:col-span-5 rounded-2xl bg-charcoal border hairline-dark p-7 sm:p-10 flex flex-col justify-between min-h-[320px]">
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-gold">
+                CONTRAST PROTOCOL
+              </span>
+              <span class="font-mono text-xs text-white/40">88&deg; DELTA</span>
+            </div>
+
+            <div class="relative z-10 my-6">
+              <div class="flex items-center gap-4 font-sans font-semibold text-4xl sm:text-5xl text-white">
+                <span><span class="stat-counter" data-target="4">0</span>&deg;C</span>
+                <span class="font-serif italic font-normal text-2xl text-white/40">to</span>
+                <span class="text-ember"><span class="stat-counter" data-target="92">0</span>&deg;C</span>
+              </div>
+              <p class="mt-3 text-sm text-white/65 leading-relaxed">
+                Automated cold-plunge circulation and radiant Finnish stone stoves engineered to accelerate autonomic nervous system reset in 35 minutes.
+              </p>
+            </div>
+
+            <div class="relative z-10 w-full h-1.5 rounded-full bg-obsidian overflow-hidden">
+              <div class="h-full w-3/4 bg-gradient-to-r from-sky-400 via-gold to-ember"></div>
+            </div>
+          </div>
+
+          <!-- Card 3: Founding Cap Card (4 cols) -->
+          <div class="bento-card md:col-span-4 rounded-2xl bg-charcoal border hairline-dark p-7 sm:p-8 flex flex-col justify-between min-h-[270px]">
+            <div class="relative z-10 font-mono text-[11px] tracking-[0.18em] uppercase text-white/50">
+              INTENTIONAL SCARCITY
+            </div>
+            <div class="relative z-10 my-4">
+              <div class="font-sans font-semibold text-5xl sm:text-6xl text-white tracking-tight">
+                <span class="stat-counter" data-target="150">0</span>
+              </div>
+              <div class="font-serif italic text-2xl text-gold mt-1">Founding Members</div>
+            </div>
+            <p class="relative z-10 text-xs sm:text-sm text-white/60 leading-relaxed">
+              Vetted by our Admissions Committee for creative depth, builder ethos, and generosity of spirit.
+            </p>
+          </div>
+
+          <!-- Card 4: Biometric & Concierge Card (4 cols) -->
+          <div class="bento-card md:col-span-4 rounded-2xl bg-charcoal border hairline-dark p-7 sm:p-8 flex flex-col justify-between min-h-[270px]">
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ember">SEAMLESS ENTRY</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            </div>
+            <div class="relative z-10 my-4">
+              <div class="font-sans font-semibold text-4xl sm:text-5xl text-white tracking-tight">
+                24 / 7
+              </div>
+              <div class="font-serif italic text-2xl text-white/85 mt-1">Encrypted Keyless Access</div>
+            </div>
+            <p class="relative z-10 text-xs sm:text-sm text-white/60 leading-relaxed">
+              Private subterranean arrival, gear laundry valet, and personal locker hydration stocked before you arrive.
+            </p>
+          </div>
+
+          <!-- Card 5: Acoustic & Off-Record Guarantee (4 cols) -->
+          <div class="bento-card md:col-span-4 rounded-2xl bg-charcoal border hairline-dark p-7 sm:p-8 flex flex-col justify-between min-h-[270px]">
+            <div class="relative z-10 font-mono text-[11px] tracking-[0.18em] uppercase text-gold">
+              CHATHAM HOUSE RULE
+            </div>
+            <div class="relative z-10 my-4">
+              <div class="font-sans font-semibold text-4xl sm:text-5xl text-white tracking-tight">
+                <span class="stat-counter" data-target="100">0</span>%
+              </div>
+              <div class="font-serif italic text-2xl text-ember mt-1">Camera-Free Sanctuaries</div>
+            </div>
+            <p class="relative z-10 text-xs sm:text-sm text-white/60 leading-relaxed">
+              Strict no-photography policy across all courts, baths, and lounges so conversations stay candid and unguarded.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 05: FILTERABLE CURATED CLUB PROGRAMMING ('WEEKLY LEDGER')
+         (Warm Alabaster Editorial Section)
+    ========================================================= -->
+    <section id="ledger" data-section="ledger" class="relative py-24 sm:py-32 lg:py-40 bg-alabaster text-obsidian border-b hairline-light">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Header & Interactive Category Filters -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b hairline-light">
+          <div>
+            <div class="font-mono text-xs tracking-[0.2em] uppercase text-ember mb-3">
+              05 / CURATED PROGRAMMING
+            </div>
+            <h2 class="font-sans text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] text-obsidian">
+              WEEKLY <span class="font-serif italic font-normal text-ember">Ledger</span>
+            </h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div role="tablist" aria-label="Filter Club Events" class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-filter="ALL"
+              class="ledger-filter-btn is-active px-4 sm:px-5 py-2.5 rounded-full bg-obsidian text-alabaster font-mono text-[11px] tracking-[0.16em] uppercase transition-all"
+            >
+              ALL (06)
+            </button>
+            <button
+              type="button"
+              data-filter="ATHLETICS"
+              class="ledger-filter-btn px-4 sm:px-5 py-2.5 rounded-full border border-obsidian/20 text-obsidian/75 hover:border-obsidian font-mono text-[11px] tracking-[0.16em] uppercase transition-all"
+            >
+              ATHLETICS
+            </button>
+            <button
+              type="button"
+              data-filter="WELLNESS"
+              class="ledger-filter-btn px-4 sm:px-5 py-2.5 rounded-full border border-obsidian/20 text-obsidian/75 hover:border-obsidian font-mono text-[11px] tracking-[0.16em] uppercase transition-all"
+            >
+              WELLNESS
+            </button>
+            <button
+              type="button"
+              data-filter="CULTURE"
+              class="ledger-filter-btn px-4 sm:px-5 py-2.5 rounded-full border border-obsidian/20 text-obsidian/75 hover:border-obsidian font-mono text-[11px] tracking-[0.16em] uppercase transition-all"
+            >
+              CULTURE
+            </button>
+            <button
+              type="button"
+              data-filter="SOCIAL"
+              class="ledger-filter-btn px-4 sm:px-5 py-2.5 rounded-full border border-obsidian/20 text-obsidian/75 hover:border-obsidian font-mono text-[11px] tracking-[0.16em] uppercase transition-all"
+            >
+              SOCIAL
+            </button>
+          </div>
+        </div>
+
+        <!-- Editorial Ledger List -->
+        <div id="ledger-grid" class="divide-y divide-obsidian/12">
+          <!-- Event 1 -->
+          <div data-category="ATHLETICS" class="ledger-card py-7 sm:py-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 group hover:bg-obsidian/[0.03] px-3 sm:px-5 rounded-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 lg:w-7/12">
+              <div class="font-mono text-xs tracking-[0.16em] uppercase text-obsidian/55 w-36 flex-shrink-0">
+                MON &bull; 07:30 AM
+              </div>
+              <div>
+                <div class="flex items-center gap-3 mb-1.5">
+                  <span class="font-mono text-[10px] tracking-[0.18em] uppercase px-2.5 py-0.5 rounded-full bg-ember/15 text-ember font-medium">
+                    ATHLETICS
+                  </span>
+                  <span class="font-mono text-[11px] text-obsidian/50">COURT 01 &amp; 02</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-obsidian group-hover:text-ember transition-colors">
+                  Dawn Padel Ladder &amp; Espresso Service
+                </h3>
+                <p class="text-sm text-obsidian/65 mt-1">
+                  Fast-paced king-of-the-court doubles pairings followed by single-origin pour-overs on the atrium terrace.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between lg:justify-end gap-6 lg:w-5/12">
+              <div class="font-mono text-xs text-obsidian/60">
+                <span class="text-obsidian font-medium">03 SPOTS</span> LEFT
+              </div>
+              <button
+                type="button"
+                data-rsvp-event="Dawn Padel Ladder & Espresso Service (MON 07:30 AM)"
+                data-cursor="RSVP"
+                class="px-5 py-2.5 rounded-full border border-obsidian text-obsidian font-mono text-[11px] tracking-[0.16em] uppercase hover:bg-obsidian hover:text-alabaster transition-colors"
+              >
+                RSVP Seat &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Event 2 -->
+          <div data-category="WELLNESS" class="ledger-card py-7 sm:py-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 group hover:bg-obsidian/[0.03] px-3 sm:px-5 rounded-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 lg:w-7/12">
+              <div class="font-mono text-xs tracking-[0.16em] uppercase text-obsidian/55 w-36 flex-shrink-0">
+                TUE &bull; 06:30 PM
+              </div>
+              <div>
+                <div class="flex items-center gap-3 mb-1.5">
+                  <span class="font-mono text-[10px] tracking-[0.18em] uppercase px-2.5 py-0.5 rounded-full bg-obsidian/10 text-obsidian font-medium">
+                    WELLNESS
+                  </span>
+                  <span class="font-mono text-[11px] text-obsidian/50">THERMAL VAULT</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-obsidian group-hover:text-ember transition-colors">
+                  Guided Aufguss &amp; 4&deg;C Down-Regulation
+                </h3>
+                <p class="text-sm text-obsidian/65 mt-1">
+                  Three-cycle Nordic thermal immersion with wild Hinoki essential oils and parasympathetic breath coaching.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between lg:justify-end gap-6 lg:w-5/12">
+              <div class="font-mono text-xs text-obsidian/60">
+                <span class="text-obsidian font-medium">04 SPOTS</span> LEFT
+              </div>
+              <button
+                type="button"
+                data-rsvp-event="Guided Aufguss & 4°C Down-Regulation (TUE 06:30 PM)"
+                data-cursor="RSVP"
+                class="px-5 py-2.5 rounded-full border border-obsidian text-obsidian font-mono text-[11px] tracking-[0.16em] uppercase hover:bg-obsidian hover:text-alabaster transition-colors"
+              >
+                RSVP Seat &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Event 3 -->
+          <div data-category="CULTURE" class="ledger-card py-7 sm:py-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 group hover:bg-obsidian/[0.03] px-3 sm:px-5 rounded-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 lg:w-7/12">
+              <div class="font-mono text-xs tracking-[0.16em] uppercase text-obsidian/55 w-36 flex-shrink-0">
+                WED &bull; 08:30 PM
+              </div>
+              <div>
+                <div class="flex items-center gap-3 mb-1.5">
+                  <span class="font-mono text-[10px] tracking-[0.18em] uppercase px-2.5 py-0.5 rounded-full bg-amber-700/15 text-amber-900 font-medium">
+                    CULTURE
+                  </span>
+                  <span class="font-mono text-[11px] text-obsidian/50">THE ATELIER</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-obsidian group-hover:text-ember transition-colors">
+                  First-Pressing Vinyl Salon: Miles &amp; Tokyo Jazz
+                </h3>
+                <p class="text-sm text-obsidian/65 mt-1">
+                  Uninterrupted playback of rare 1960s Japanese mono pressings on custom horn amplifiers with aged Japanese whisky.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between lg:justify-end gap-6 lg:w-5/12">
+              <div class="font-mono text-xs text-obsidian/60">
+                <span class="text-obsidian font-medium">02 SPOTS</span> LEFT
+              </div>
+              <button
+                type="button"
+                data-rsvp-event="First-Pressing Vinyl Salon: Miles & Tokyo Jazz (WED 08:30 PM)"
+                data-cursor="RSVP"
+                class="px-5 py-2.5 rounded-full border border-obsidian text-obsidian font-mono text-[11px] tracking-[0.16em] uppercase hover:bg-obsidian hover:text-alabaster transition-colors"
+              >
+                RSVP Seat &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Event 4 -->
+          <div data-category="SOCIAL" class="ledger-card py-7 sm:py-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 group hover:bg-obsidian/[0.03] px-3 sm:px-5 rounded-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 lg:w-7/12">
+              <div class="font-mono text-xs tracking-[0.16em] uppercase text-obsidian/55 w-36 flex-shrink-0">
+                THU &bull; 07:45 PM
+              </div>
+              <div>
+                <div class="flex items-center gap-3 mb-1.5">
+                  <span class="font-mono text-[10px] tracking-[0.18em] uppercase px-2.5 py-0.5 rounded-full bg-ember/15 text-ember font-medium">
+                    SOCIAL
+                  </span>
+                  <span class="font-mono text-[11px] text-obsidian/50">THE HEARTH</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-obsidian group-hover:text-ember transition-colors">
+                  Founder Roundtable &amp; Live-Fire Supper
+                </h3>
+                <p class="text-sm text-obsidian/65 mt-1">
+                  An off-the-record 16-seat table exploring frontier AI, physical craft, and capital allocation over five wood-fired courses.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between lg:justify-end gap-6 lg:w-5/12">
+              <div class="font-mono text-xs text-obsidian/60">
+                <span class="text-obsidian font-medium">02 SPOTS</span> LEFT
+              </div>
+              <button
+                type="button"
+                data-rsvp-event="Founder Roundtable & Live-Fire Supper (THU 07:45 PM)"
+                data-cursor="RSVP"
+                class="px-5 py-2.5 rounded-full border border-obsidian text-obsidian font-mono text-[11px] tracking-[0.16em] uppercase hover:bg-obsidian hover:text-alabaster transition-colors"
+              >
+                RSVP Seat &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Event 5 -->
+          <div data-category="ATHLETICS" class="ledger-card py-7 sm:py-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 group hover:bg-obsidian/[0.03] px-3 sm:px-5 rounded-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 lg:w-7/12">
+              <div class="font-mono text-xs tracking-[0.16em] uppercase text-obsidian/55 w-36 flex-shrink-0">
+                FRI &bull; 05:00 PM
+              </div>
+              <div>
+                <div class="flex items-center gap-3 mb-1.5">
+                  <span class="font-mono text-[10px] tracking-[0.18em] uppercase px-2.5 py-0.5 rounded-full bg-ember/15 text-ember font-medium">
+                    ATHLETICS
+                  </span>
+                  <span class="font-mono text-[11px] text-obsidian/50">PERFORMANCE LAB</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-obsidian group-hover:text-ember transition-colors">
+                  Friday Night Exhibition Pro-Am &amp; Mezcal
+                </h3>
+                <p class="text-sm text-obsidian/65 mt-1">
+                  Ranked touring padel pros pair with club members under stadium spotlights, accompanied by courtside vinyl sets.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between lg:justify-end gap-6 lg:w-5/12">
+              <div class="font-mono text-xs text-obsidian/60">
+                <span class="text-obsidian font-medium">06 SPOTS</span> LEFT
+              </div>
+              <button
+                type="button"
+                data-rsvp-event="Friday Night Exhibition Pro-Am & Mezcal (FRI 05:00 PM)"
+                data-cursor="RSVP"
+                class="px-5 py-2.5 rounded-full border border-obsidian text-obsidian font-mono text-[11px] tracking-[0.16em] uppercase hover:bg-obsidian hover:text-alabaster transition-colors"
+              >
+                RSVP Seat &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Event 6 -->
+          <div data-category="CULTURE" class="ledger-card py-7 sm:py-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 group hover:bg-obsidian/[0.03] px-3 sm:px-5 rounded-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 lg:w-7/12">
+              <div class="font-mono text-xs tracking-[0.16em] uppercase text-obsidian/55 w-36 flex-shrink-0">
+                SUN &bull; 11:00 AM
+              </div>
+              <div>
+                <div class="flex items-center gap-3 mb-1.5">
+                  <span class="font-mono text-[10px] tracking-[0.18em] uppercase px-2.5 py-0.5 rounded-full bg-amber-700/15 text-amber-900 font-medium">
+                    CULTURE
+                  </span>
+                  <span class="font-mono text-[11px] text-obsidian/50">ROOFTOP TERRACE</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-obsidian group-hover:text-ember transition-colors">
+                  Architectural Monograph &amp; Matcha Salon
+                </h3>
+                <p class="text-sm text-obsidian/65 mt-1">
+                  Sunday morning dialogue with visiting industrial designers and architects, paired with ceremonial Uji matcha.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between lg:justify-end gap-6 lg:w-5/12">
+              <div class="font-mono text-xs text-obsidian/60">
+                <span class="text-obsidian font-medium">05 SPOTS</span> LEFT
+              </div>
+              <button
+                type="button"
+                data-rsvp-event="Architectural Monograph & Matcha Salon (SUN 11:00 AM)"
+                data-cursor="RSVP"
+                class="px-5 py-2.5 rounded-full border border-obsidian text-obsidian font-mono text-[11px] tracking-[0.16em] uppercase hover:bg-obsidian hover:text-alabaster transition-colors"
+              >
+                RSVP Seat &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 06: MEMBERSHIP TIERS WITH ANIMATED BILLING TOGGLE
+    ========================================================= -->
+    <section id="membership" data-section="membership" class="relative py-24 sm:py-32 lg:py-40 bg-obsidian border-b hairline-dark">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Header & Interactive Billing Toggle -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16 sm:mb-20">
+          <div>
+            <div class="font-mono text-xs tracking-[0.2em] uppercase text-ember mb-3">
+              06 / ADMISSIONS &amp; DUES
+            </div>
+            <h2 class="font-sans text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] text-white">
+              CLUB <span class="font-serif italic font-normal text-gold">Membership</span>
+            </h2>
+          </div>
+
+          <!-- Animated Annual / Founding Toggle -->
+          <div class="flex flex-col sm:items-end gap-2.5">
+            <div class="inline-flex items-center p-1.5 rounded-full bg-charcoal border border-white/12 relative">
+              <button
+                id="billing-annual-btn"
+                type="button"
+                class="relative z-10 px-5 py-2 rounded-full font-mono text-xs tracking-[0.15em] uppercase text-obsidian font-medium bg-white transition-colors"
+              >
+                Annual Dues
+              </button>
+              <button
+                id="billing-founding-btn"
+                type="button"
+                class="relative z-10 px-5 py-2 rounded-full font-mono text-xs tracking-[0.15em] uppercase text-white/70 hover:text-white transition-colors"
+              >
+                Founding Lock (3-Yr)
+              </button>
+            </div>
+            <span id="billing-note" class="font-mono text-[11px] tracking-[0.12em] text-gold">
+              STANDARD ANNUAL RATE &bull; INITIATION FEE APPLIES
+            </span>
+          </div>
+        </div>
+
+        <!-- Three Architectural Membership Tiers -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+          <!-- TIER 01: RESIDENT -->
+          <div class="rounded-2xl bg-charcoal border hairline-dark p-7 sm:p-9 flex flex-col justify-between hover:border-white/25 transition-colors">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs tracking-[0.18em] text-white/45 mb-6">
+                <span>TIER 01</span>
+                <span>INDIVIDUAL</span>
+              </div>
+              <h3 class="font-sans text-2xl sm:text-3xl font-semibold text-white">RESIDENT</h3>
+              <p class="font-serif italic text-xl text-white/65 mt-1">
+                Full daily sanctuary &amp; court privileges
+              </p>
+
+              <div class="my-8 pb-8 border-b hairline-dark">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="font-mono text-lg text-white/50">$</span>
+                  <span class="tier-price font-sans font-semibold text-5xl text-white tracking-tight" data-annual="550" data-founding="450">
+                    550
+                  </span>
+                  <span class="font-mono text-xs text-white/45 uppercase">/ MONTH</span>
+                </div>
+                <div class="tier-initiation font-mono text-[11px] text-white/50 mt-2">
+                  $1,500 ONE-TIME INITIATION
+                </div>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-white/75">
+                <li class="flex items-start gap-3">
+                  <span class="text-ember font-mono mt-0.5">+</span>
+                  <span>Unlimited Thermal Sanctuary &amp; Cold Plunge access</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-ember font-mono mt-0.5">+</span>
+                  <span>7-day advance Padel &amp; Pickleball court reservations</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-ember font-mono mt-0.5">+</span>
+                  <span>Full Atelier workspace, listening salon &amp; Hearth dining</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-ember font-mono mt-0.5">+</span>
+                  <span>2 accompanied guest passes per month</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-open-modal="apply"
+              data-tier="RESIDENT"
+              data-magnetic
+              data-cursor="APPLY"
+              class="mt-10 w-full py-4 rounded-full border border-white/20 text-white font-mono text-xs tracking-[0.18em] uppercase hover:border-white hover:bg-white hover:text-obsidian transition-all"
+            >
+              Apply for Resident
+            </button>
+          </div>
+
+          <!-- TIER 02: FOUNDER (Signature Highlighted Tier) -->
+          <div class="relative rounded-2xl bg-gradient-to-b from-[#1A1614] to-charcoal border border-ember/60 p-7 sm:p-9 flex flex-col justify-between shadow-[0_24px_80px_rgba(255,77,28,0.12)]">
+            <div class="absolute -top-3.5 right-7 px-3.5 py-1 rounded-full bg-ember text-obsidian font-mono text-[10px] font-medium tracking-[0.18em] uppercase">
+              MOST REQUESTED &bull; 42 LEFT
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs tracking-[0.18em] text-gold mb-6">
+                <span>TIER 02</span>
+                <span>CHARTER COHORT</span>
+              </div>
+              <h3 class="font-sans text-2xl sm:text-3xl font-semibold text-white">FOUNDER</h3>
+              <p class="font-serif italic text-xl text-gold mt-1">
+                Priority prime-time courts, recovery &amp; equity lock
+              </p>
+
+              <div class="my-8 pb-8 border-b hairline-dark">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="font-mono text-lg text-gold">$</span>
+                  <span class="tier-price font-sans font-semibold text-5xl text-white tracking-tight" data-annual="850" data-founding="690">
+                    850
+                  </span>
+                  <span class="font-mono text-xs text-white/45 uppercase">/ MONTH</span>
+                </div>
+                <div class="tier-initiation font-mono text-[11px] text-gold mt-2">
+                  $2,500 INITIATION (WAIVED ON FOUNDING LOCK)
+                </div>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-white/85">
+                <li class="flex items-start gap-3">
+                  <span class="text-ember font-mono mt-0.5">+</span>
+                  <span>Everything in Resident + 14-day prime court priority</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-ember font-mono mt-0.5">+</span>
+                  <span>Quarterly DEXA, VO2 Max &amp; blood biomarker panel</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-ember font-mono mt-0.5">+</span>
+                  <span>Dedicated ventilated cedar locker &amp; overnight laundry valet</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-ember font-mono mt-0.5">+</span>
+                  <span>Guaranteed seat at monthly Off-Record Founder Suppers</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-ember font-mono mt-0.5">+</span>
+                  <span>Reciprocal privileges at partner clubs in London, Tokyo &amp; Zurich</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-open-modal="apply"
+              data-tier="FOUNDER"
+              data-magnetic
+              data-cursor="APPLY"
+              class="mt-10 w-full py-4 rounded-full bg-ember text-obsidian font-mono text-xs font-medium tracking-[0.18em] uppercase hover:bg-[#ff6238] transition-all shadow-[0_10px_30px_rgba(255,77,28,0.3)]"
+            >
+              Apply for Founder Seat
+            </button>
+          </div>
+
+          <!-- TIER 03: PATRON -->
+          <div class="rounded-2xl bg-charcoal border hairline-dark p-7 sm:p-9 flex flex-col justify-between hover:border-gold/40 transition-colors">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs tracking-[0.18em] text-gold/80 mb-6">
+                <span>TIER 03</span>
+                <span>DUAL / HOUSEHOLD</span>
+              </div>
+              <h3 class="font-sans text-2xl sm:text-3xl font-semibold text-white">PATRON</h3>
+              <p class="font-serif italic text-xl text-white/65 mt-1">
+                Dual principal membership &amp; private salon hosting
+              </p>
+
+              <div class="my-8 pb-8 border-b hairline-dark">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="font-mono text-lg text-white/50">$</span>
+                  <span class="tier-price font-sans font-semibold text-5xl text-white tracking-tight" data-annual="1450" data-founding="1190">
+                    1,450
+                  </span>
+                  <span class="font-mono text-xs text-white/45 uppercase">/ MONTH</span>
+                </div>
+                <div class="tier-initiation font-mono text-[11px] text-white/50 mt-2">
+                  INCLUDES 2 FULL PRINCIPAL MEMBERSHIPS
+                </div>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-white/75">
+                <li class="flex items-start gap-3">
+                  <span class="text-gold font-mono mt-0.5">+</span>
+                  <span>Full Founder privileges for two designated principals</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-gold font-mono mt-0.5">+</span>
+                  <span>Private Hearth dining room buyout privileges (twice annually)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-gold font-mono mt-0.5">+</span>
+                  <span>Dedicated temperature-controlled wine &amp; spirits vault</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-gold font-mono mt-0.5">+</span>
+                  <span>Unlimited accompanied guest privileges &amp; valet arrival</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-open-modal="apply"
+              data-tier="PATRON"
+              data-magnetic
+              data-cursor="APPLY"
+              class="mt-10 w-full py-4 rounded-full border border-gold/40 text-gold font-mono text-xs tracking-[0.18em] uppercase hover:bg-gold hover:text-obsidian transition-all"
+            >
+              Inquire for Patron
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MONUMENTAL ARCHITECTURAL FOOTER
+  ========================================================= -->
+  <footer class="relative bg-obsidian pt-20 sm:pt-28 pb-10 overflow-hidden">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <!-- Top Grid: Live Clock, Dispatch Newsletter & Navigation -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 sm:pb-24 border-b hairline-dark">
+        <!-- Col 1: Club Coordinates & Live Local Clock -->
+        <div class="md:col-span-4 space-y-6">
+          <div class="inline-flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-ember"></span>
+            <span class="font-mono text-xs tracking-[0.2em] uppercase text-white">
+              THE SPARC CLUB &bull; FLAGSHIP
+            </span>
+          </div>
+          <p class="text-sm text-white/60 leading-relaxed max-w-xs">
+            418 West 14th Street, Meatpacking District<br />
+            New York, NY 10014
+          </p>
+          <div class="p-4 rounded-xl bg-charcoal border hairline-dark inline-block">
+            <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-white/45 mb-1">
+              CLUB LOCAL TELEMETRY
+            </div>
+            <div id="club-live-clock" class="font-mono text-lg text-gold tracking-wider">
+              --:--:-- EST &bull; OPEN
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2: Private Dispatch Newsletter Micro-Interaction -->
+        <div class="md:col-span-5">
+          <div class="font-mono text-xs tracking-[0.2em] uppercase text-gold mb-3">
+            THE PRIVATE DISPATCH
+          </div>
+          <p class="font-serif italic text-2xl sm:text-3xl text-white mb-6">
+            Occasional notes on architecture, athletic longevity, and seasonal salon openings.
+          </p>
+          <form id="dispatch-form" class="relative flex items-center" novalidate>
+            <input
+              id="dispatch-email"
+              type="email"
+              required
+              placeholder="founder@domain.com"
+              class="w-full bg-charcoal border border-white/15 rounded-full py-3.5 pl-5 pr-36 font-mono text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-ember transition-colors"
+            />
+            <button
+              type="submit"
+              data-magnetic
+              class="absolute right-1.5 px-5 py-2.5 rounded-full bg-ember text-obsidian font-mono text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#ff6238] transition-colors"
+            >
+              Subscribe
+            </button>
+          </form>
+          <p id="dispatch-feedback" class="font-mono text-[11px] tracking-[0.12em] text-white/45 mt-3">
+            ZERO SPAM. SENT ONCE PER EQUINOX.
+          </p>
+        </div>
+
+        <!-- Col 3: Architectural Directory & Magnetic Back-To-Top -->
+        <div class="md:col-span-3 flex flex-col justify-between md:items-end">
+          <div class="space-y-2.5 font-mono text-xs tracking-[0.16em] uppercase md:text-right">
+            <div><a href="#manifesto" class="text-white/60 hover:text-white transition-colors">Ethos</a></div>
+            <div><a href="#wings" class="text-white/60 hover:text-white transition-colors">The Four Wings</a></div>
+            <div><a href="#experience" class="text-white/60 hover:text-white transition-colors">Architecture</a></div>
+            <div><a href="#ledger" class="text-white/60 hover:text-white transition-colors">Weekly Ledger</a></div>
+            <div><button type="button" data-open-modal="tour" class="text-gold hover:text-ember transition-colors uppercase">Private Tour</button></div>
+          </div>
+
+          <button
+            id="back-to-top-btn"
+            type="button"
+            data-magnetic
+            class="mt-10 md:mt-0 inline-flex items-center gap-3 px-5 py-3 rounded-full border border-white/15 font-mono text-[11px] tracking-[0.18em] uppercase text-white/80 hover:border-ember hover:text-ember transition-colors self-start md:self-end"
+          >
+            <span>Back to Summit</span>
+            <span>&uarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Oversized Responsive Monumental 'SPARC' Display Wordmark -->
+      <div class="py-8 sm:py-12 select-none overflow-hidden">
+        <div
+          aria-hidden="true"
+          class="font-sans font-bold uppercase text-center leading-[0.82] tracking-[-0.05em] text-[22vw] xl:text-[19.5rem] bg-gradient-to-b from-white/90 via-white/35 to-white/[0.04] bg-clip-text text-transparent"
+        >
+          SPARC
+        </div>
+      </div>
+
+      <!-- Bottom Legal & Credits -->
+      <div class="pt-6 border-t hairline-dark flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] tracking-[0.15em] text-white/40 uppercase">
+        <span>&copy; 2026 THE SPARC CLUB LLC. ALL RIGHTS RESERVED.</span>
+        <span>CONCIERGE@THESPARCCLUB.COM</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MULTI-STEP MEMBERSHIP APPLICATION & PRIVATE TOUR / RSVP MODAL
+  ========================================================= -->
+  <div
+    id="sparc-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6 bg-obsidian/85 backdrop-blur-xl"
+  >
+    <div class="relative w-full max-w-2xl rounded-2xl bg-charcoal border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden">
+      <!-- Modal Top Progress Header -->
+      <div class="px-6 sm:px-8 pt-6 pb-5 border-b hairline-dark flex items-center justify-between">
+        <div>
+          <div id="modal-kicker" class="font-mono text-[10px] tracking-[0.22em] uppercase text-ember mb-1">
+            ADMISSIONS COMMITTEE &bull; STEP 01 OF 03
+          </div>
+          <h3 id="modal-title" class="font-serif italic text-2xl sm:text-3xl text-white">
+            Founding Membership Dossier
+          </h3>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Close Modal"
+          class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white/70 hover:text-white hover:border-ember transition-colors"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- 3-Step Visual Progress Bar -->
+      <div class="w-full h-1 bg-obsidian">
+        <div id="modal-step-bar" class="h-full w-1/3 bg-ember transition-all duration-300"></div>
+      </div>
+
+      <!-- Modal Form Body -->
+      <form id="application-form" class="p-6 sm:p-8" novalidate>
+        <!-- STEP 1: Tier / Intent Selection -->
+        <div class="modal-step" data-step="1">
+          <p class="text-sm text-white/65 mb-6">
+            Select your preferred membership classification or private sanctuary inquiry track.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-6">
+            <label class="cursor-pointer">
+              <input type="radio" name="tier" value="RESIDENT" class="peer sr-only" />
+              <div class="p-4 rounded-xl bg-obsidian border border-white/12 peer-checked:border-ember peer-checked:bg-ember/10 transition-all">
+                <div class="font-mono text-[10px] tracking-[0.16em] text-white/50">TIER 01</div>
+                <div class="font-sans font-semibold text-base text-white mt-1">RESIDENT</div>
+                <div class="font-mono text-xs text-gold mt-1">$550 / mo</div>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="tier" value="FOUNDER" class="peer sr-only" checked />
+              <div class="p-4 rounded-xl bg-obsidian border border-white/12 peer-checked:border-ember peer-checked:bg-ember/10 transition-all">
+                <div class="font-mono text-[10px] tracking-[0.16em] text-ember">CHARTER</div>
+                <div class="font-sans font-semibold text-base text-white mt-1">FOUNDER</div>
+                <div class="font-mono text-xs text-gold mt-1">$850 / mo</div>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="tier" value="PATRON" class="peer sr-only" />
+              <div class="p-4 rounded-xl bg-obsidian border border-white/12 peer-checked:border-ember peer-checked:bg-ember/10 transition-all">
+                <div class="font-mono text-[10px] tracking-[0.16em] text-white/50">DUAL</div>
+                <div class="font-sans font-semibold text-base text-white mt-1">PATRON</div>
+                <div class="font-mono text-xs text-gold mt-1">$1,450 / mo</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="mb-6">
+            <label class="block font-mono text-[11px] tracking-[0.16em] uppercase text-white/60 mb-2">
+              PRIMARY WING OF INTEREST
+            </label>
+            <select
+              id="app-wing"
+              class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-ember"
+            >
+              <option value="All Four Wings (Full Sanctuary)">All Four Wings (Full Sanctuary)</option>
+              <option value="01 / The Arena (Padel & Performance Lab)">01 / The Arena (Padel &amp; Performance Lab)</option>
+              <option value="02 / The Thermal Sanctuary">02 / The Thermal Sanctuary</option>
+              <option value="03 / The Atelier (Listening & Studios)">03 / The Atelier (Listening &amp; Studios)</option>
+              <option value="04 / The Hearth (Supper Club & Terrace)">04 / The Hearth (Supper Club &amp; Terrace)</option>
+            </select>
+          </div>
+
+          <div class="flex justify-end">
+            <button
+              type="button"
+              id="modal-next-1"
+              class="px-7 py-3.5 rounded-full bg-ember text-obsidian font-mono text-xs font-medium tracking-[0.16em] uppercase hover:bg-[#ff6238] transition-colors"
+            >
+              Continue to Profile &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Personal & Venture Profile -->
+        <div class="modal-step hidden" data-step="2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="app-name" class="block font-mono text-[11px] tracking-[0.16em] uppercase text-white/60 mb-2">
+                FULL NAME *
+              </label>
+              <input
+                id="app-name"
+                type="text"
+                required
+                placeholder="Elena Vance"
+                class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-ember"
+              />
+            </div>
+            <div>
+              <label for="app-email" class="block font-mono text-[11px] tracking-[0.16em] uppercase text-white/60 mb-2">
+                WORK OR PRIVATE EMAIL *
+              </label>
+              <input
+                id="app-email"
+                type="email"
+                required
+                placeholder="elena@vancecapital.io"
+                class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-ember"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <div>
+              <label for="app-role" class="block font-mono text-[11px] tracking-[0.16em] uppercase text-white/60 mb-2">
+                VENTURE / PRACTICE *
+              </label>
+              <input
+                id="app-role"
+                type="text"
+                required
+                placeholder="Managing Partner, Vance Studio"
+                class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-ember"
+              />
+            </div>
+            <div>
+              <label for="app-referral" class="block font-mono text-[11px] tracking-[0.16em] uppercase text-white/60 mb-2">
+                NOMINATING MEMBER (OPTIONAL)
+              </label>
+              <input
+                id="app-referral"
+                type="text"
+                placeholder="Member name or Direct"
+                class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-ember"
+              />
+            </div>
+          </div>
+
+          <p id="step2-error" class="hidden font-mono text-xs text-ember mb-4">
+            Please provide your full name, valid email address, and current venture or practice.
+          </p>
+
+          <div class="flex items-center justify-between">
+            <button
+              type="button"
+              data-prev-step="1"
+              class="px-5 py-3 rounded-full border border-white/15 font-mono text-xs tracking-[0.15em] uppercase text-white/75 hover:text-white"
+            >
+              &larr; Back
+            </button>
+            <button
+              type="button"
+              id="modal-next-2"
+              class="px-7 py-3.5 rounded-full bg-ember text-obsidian font-mono text-xs font-medium tracking-[0.16em] uppercase hover:bg-[#ff6238] transition-colors"
+            >
+              Final Step &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Private Tour & Ethos Note -->
+        <div class="modal-step hidden" data-step="3">
+          <div class="mb-4">
+            <label for="app-tour-slot" class="block font-mono text-[11px] tracking-[0.16em] uppercase text-white/60 mb-2">
+              PREFERRED PRIVATE WALKTHROUGH WINDOW
+            </label>
+            <select
+              id="app-tour-slot"
+              class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-ember"
+            >
+              <option value="Morning Espresso & Court Walkthrough (08:30 AM)">Morning Espresso &amp; Court Walkthrough (08:30 AM)</option>
+              <option value="Midday Thermal & Atelier Preview (01:00 PM)">Midday Thermal &amp; Atelier Preview (01:00 PM)</option>
+              <option value="Evening Aperitivo & Hearth Tour (06:30 PM)">Evening Aperitivo &amp; Hearth Tour (06:30 PM)</option>
+              <option value="Ledger Event RSVP Only">Ledger Event RSVP Only</option>
+            </select>
+          </div>
+
+          <div class="mb-6">
+            <label for="app-note" class="block font-mono text-[11px] tracking-[0.16em] uppercase text-white/60 mb-2">
+              WHAT ARE YOU BUILDING OR EXPLORING THIS YEAR?
+            </label>
+            <textarea
+              id="app-note"
+              rows="3"
+              placeholder="Share a brief note on your craft, athletic rituals, or selected event RSVP..."
+              class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-ember"
+            ></textarea>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <button
+              type="button"
+              data-prev-step="2"
+              class="px-5 py-3 rounded-full border border-white/15 font-mono text-xs tracking-[0.15em] uppercase text-white/75 hover:text-white"
+            >
+              &larr; Back
+            </button>
+            <button
+              type="submit"
+              class="px-7 py-3.5 rounded-full bg-ember text-obsidian font-mono text-xs font-medium tracking-[0.16em] uppercase hover:bg-[#ff6238] transition-colors shadow-[0_0_25px_rgba(255,77,28,0.35)]"
+            >
+              Transmit Dossier
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Animated Dossier Confirmation Receipt -->
+        <div id="modal-receipt" class="hidden text-center py-4">
+          <div class="w-16 h-16 rounded-full bg-ember/15 border border-ember flex items-center justify-center mx-auto mb-5">
+            <svg viewBox="0 0 24 24" class="w-7 h-7 text-ember" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div class="font-mono text-[11px] tracking-[0.22em] uppercase text-gold mb-2">
+            DOSSIER REGISTERED &bull; UNDER REVIEW
+          </div>
+          <h4 class="font-serif italic text-3xl text-white mb-3">
+            We look forward to welcoming you, <span id="receipt-name" class="text-ember">Member</span>.
+          </h4>
+          <p class="text-sm text-white/65 max-w-md mx-auto mb-6 leading-relaxed">
+            Our Membership Director will reach out within 24 hours to confirm your private architectural walkthrough.
+          </p>
+
+          <!-- Receipt Summary Box -->
+          <div class="rounded-xl bg-obsidian border hairline-dark p-4 max-w-md mx-auto mb-6 text-left font-mono text-xs space-y-2">
+            <div class="flex justify-between">
+              <span class="text-white/45">REFERENCE ID</span>
+              <span id="receipt-code" class="text-ember font-medium">SPRC-2026-842</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-white/45">CLASSIFICATION</span>
+              <span id="receipt-tier" class="text-white">FOUNDER</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-white/45">WALKTHROUGH</span>
+              <span id="receipt-slot" class="text-white/80 truncate max-w-[210px]">Morning Espresso</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              id="copy-dossier-btn"
+              class="px-5 py-3 rounded-full border border-white/20 font-mono text-xs tracking-[0.15em] uppercase text-white hover:border-gold hover:text-gold transition-colors"
+            >
+              Copy Reference ID
+            </button>
+            <button
+              type="button"
+              id="done-modal-btn"
+              class="px-6 py-3 rounded-full bg-white text-obsidian font-mono text-xs font-medium tracking-[0.15em] uppercase hover:bg-alabaster transition-colors"
+            >
+              Return to Sanctuary
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NON-INTRUSIVE ARCHITECTURAL TOAST NOTIFICATION
+  ========================================================= -->
+  <div
+    id="sparc-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] px-5 py-3 rounded-full bg-charcoal border border-ember/50 text-white font-mono text-xs tracking-[0.14em] uppercase shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300"
+  >
+    REFERENCE COPIED TO CLIPBOARD
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE ANIMATION & ARCHITECTURE ENGINE
+  ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         UTILITY: Non-intrusive Toast Notification (Zero alert())
+      --------------------------------------------------------- */
+      const toastEl = document.getElementById('sparc-toast');
+      let toastTimer = null;
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      /* ---------------------------------------------------------
+         1. ANIMATED CURTAIN PRELOADER & HERO KINETIC REVEAL
+      --------------------------------------------------------- */
+      function initPreloader() {
+        const preloader = document.getElementById('preloader');
+        const counterEl = document.getElementById('preloader-counter');
+        const barEl = document.getElementById('preloader-bar');
+
+        if (!preloader || !counterEl || !barEl) {
+          document.body.classList.add('hero-revealed');
+          return;
+        }
+
+        let current = 0;
+        const duration = 1350;
+        const startTime = performance.now();
+
+        function updateCounter(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease out cubic
+          const eased = 1 - Math.pow(1 - progress, 3);
+          current = Math.floor(eased * 100);
+
+          counterEl.textContent = String(current).padStart(3, '0');
+          barEl.style.width = `${current}%`;
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          } else {
+            counterEl.textContent = '100';
+            barEl.style.width = '100%';
+            setTimeout(() => {
+              preloader.classList.add('is-complete');
+              document.body.classList.add('hero-revealed');
+              setTimeout(() => {
+                preloader.classList.add('is-hidden');
+              }, 1200);
+            }, 220);
+          }
+        }
+
+        requestAnimationFrame(updateCounter);
+      }
+
+      /* ---------------------------------------------------------
+         2. CUSTOM MAGNETIC CURSOR & CONTEXT FOLLOWER
+      --------------------------------------------------------- */
+      function initCustomCursor() {
+        const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+        if (!isFinePointer) return;
+
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+        const label = document.getElementById('cursor-label');
+        if (!dot || !ring || !label) return;
+
+        document.body.classList.add('has-custom-cursor');
+
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let ringX = mouseX;
+        let ringY = mouseY;
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          dot.style.left = `${mouseX}px`;
+          dot.style.top = `${mouseY}px`;
+        });
+
+        function renderCursor() {
+          ringX += (mouseX - ringX) * 0.16;
+          ringY += (mouseY - ringY) * 0.16;
+          ring.style.left = `${ringX}px`;
+          ring.style.top = `${ringY}px`;
+          requestAnimationFrame(renderCursor);
+        }
+        requestAnimationFrame(renderCursor);
+
+        // Contextual Pill & Hover Detection
+        document.addEventListener('mouseover', (e) => {
+          const pillTarget = e.target.closest('[data-cursor]');
+          const interactiveTarget = e.target.closest('a, button, input, select, textarea, label');
+
+          if (pillTarget) {
+            const text = pillTarget.getAttribute('data-cursor');
+            label.textContent = text;
+            ring.classList.add('is-pill');
+            ring.classList.remove('is-hover');
+          } else if (interactiveTarget) {
+            ring.classList.remove('is-pill');
+            ring.classList.add('is-hover');
+          } else {
+            ring.classList.remove('is-pill', 'is-hover');
+          }
+        });
+
+        // Magnetic Pull Physics on [data-magnetic]
+        const magneticEls = document.querySelectorAll('[data-magnetic]');
+        magneticEls.forEach((el) => {
+          el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const relX = e.clientX - rect.left - rect.width / 2;
+            const relY = e.clientY - rect.top - rect.height / 2;
+            el.style.transform = `translate(${relX * 0.24}px, ${relY * 0.24}px)`;
+          });
+          el.addEventListener('mouseleave', () => {
+            el.style.transform = 'translate(0px, 0px)';
+          });
+        });
+      }
+
+      /* ---------------------------------------------------------
+         3. SCROLL PROGRESS BAR & RIGHT SECTION INDEX HUD
+      --------------------------------------------------------- */
+      function initScrollHUD() {
+        const progressBar = document.getElementById('scroll-progress-bar');
+        const sections = document.querySelectorAll('[data-section]');
+        const hudItems = document.querySelectorAll('.hud-item');
+
+        function updateScrollProgress() {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          if (progressBar) {
+            progressBar.style.width = `${pct}%`;
+          }
+        }
+
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        updateScrollProgress();
+
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const id = entry.target.getAttribute('data-section');
+                  hudItems.forEach((item) => {
+                    item.classList.toggle('is-active', item.getAttribute('data-hud-target') === id);
+                  });
+                }
+              });
+            },
+            { threshold: 0.28 }
+          );
+          sections.forEach((sec) => observer.observe(sec));
+        }
+      }
+
+      /* ---------------------------------------------------------
+         4. HERO GENERATIVE EMBER & CONSTELLATION CANVAS + PARALLAX
+      --------------------------------------------------------- */
+      function initHeroCanvas() {
+        const canvas = document.getElementById('hero-canvas');
+        const heroSection = document.getElementById('hero');
+        const parallaxGrid = document.getElementById('hero-parallax-grid');
+        if (!canvas || !heroSection) return;
+
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let particles = [];
+        const pointer = { x: -9999, y: -9999, active: false };
+
+        function resizeCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = heroSection.clientWidth;
+          height = heroSection.clientHeight;
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = Math.min(72, Math.max(28, Math.floor((width * height) / 19000)));
+          particles = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: -0.15 - Math.random() * 0.32,
+            radius: 1 + Math.random() * 1.8,
+            isGold: Math.random() > 0.68,
+            alpha: 0.25 + Math.random() * 0.55,
+          }));
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        heroSection.addEventListener('mousemove', (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          pointer.x = e.clientX - rect.left;
+          pointer.y = e.clientY - rect.top;
+          pointer.active = true;
+
+          if (parallaxGrid) {
+            const normX = (pointer.x / width - 0.5) * 18;
+            const normY = (pointer.y / height - 0.5) * 18;
+            parallaxGrid.style.transform = `translate3d(${normX}px, ${normY}px, 0)`;
+          }
+        });
+
+        heroSection.addEventListener('mouseleave', () => {
+          pointer.active = false;
+        });
+
+        let rotation = 0;
+
+        function animateHero() {
+          ctx.clearRect(0, 0, width, height);
+
+          // Subtle rotating architectural astrolabe rings in center-right
+          const cx = width * 0.72;
+          const cy = height * 0.46;
+          const baseR = Math.min(width, height) * 0.28;
+          rotation += 0.0012;
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(rotation);
+          ctx.strokeStyle = 'rgba(217, 155, 82, 0.09)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(0, 0, baseR, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.setLineDash([4, 8]);
+          ctx.strokeStyle = 'rgba(255, 77, 28, 0.14)';
+          ctx.beginPath();
+          ctx.arc(0, 0, baseR * 0.68, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // Update & draw ember particles + constellation links
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.y < -10) {
+              p.y = height + 10;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+
+            // Mouse magnetic pull / swirl
+            if (pointer.active) {
+              const dx = pointer.x - p.x;
+              const dy = pointer.y - p.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 170 && dist > 1) {
+                p.x += (dx / dist) * 0.65;
+                p.y += (dy / dist) * 0.65;
+
+                ctx.strokeStyle = `rgba(255, 77, 28, ${(1 - dist / 170) * 0.28})`;
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(pointer.x, pointer.y);
+                ctx.stroke();
+              }
+            }
+
+            // Connect nearby particles
+            for (let j = i + 1; j < particles.length; j++) {
+              const p2 = particles[j];
+              const d = Math.hypot(p.x - p2.x, p.y - p2.y);
+              if (d < 115) {
+                ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - d / 115) * 0.06})`;
+                ctx.lineWidth = 0.6;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+              }
+            }
+
+            ctx.fillStyle = p.isGold
+              ? `rgba(217, 155, 82, ${p.alpha})`
+              : `rgba(255, 77, 28, ${p.alpha})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          requestAnimationFrame(animateHero);
+        }
+
+        requestAnimationFrame(animateHero);
+      }
+
+      /* ---------------------------------------------------------
+         5. SCROLL-VELOCITY-REACTIVE DUAL INFINITE MARQUEE
+      --------------------------------------------------------- */
+      function initVelocityMarquee() {
+        const track1 = document.getElementById('marquee-track-1');
+        const track2 = document.getElementById('marquee-track-2');
+        if (!track1 || !track2) return;
+
+        let pos1 = 0;
+        let pos2 = -400;
+        let lastScrollY = window.scrollY;
+        let scrollVelocity = 0;
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            const currentY = window.scrollY;
+            const delta = currentY - lastScrollY;
+            lastScrollY = currentY;
+            scrollVelocity += delta * 0.14;
+            scrollVelocity = Math.max(-18, Math.min(18, scrollVelocity));
+          },
+          { passive: true }
+        );
+
+        function tickMarquee() {
+          // Smooth damping back to ambient speed
+          scrollVelocity *= 0.92;
+          const speed1 = 0.75 + Math.abs(scrollVelocity);
+          const speed2 = 0.6 + Math.abs(scrollVelocity) * 0.85;
+
+          const halfWidth1 = track1.scrollWidth / 3;
+          const halfWidth2 = track2.scrollWidth / 3;
+
+          pos1 -= speed1;
+          if (Math.abs(pos1) >= halfWidth1) pos1 = 0;
+
+          pos2 += speed2;
+          if (pos2 >= 0) pos2 = -halfWidth2;
+
+          track1.style.transform = `translate3d(${pos1}px, 0, 0)`;
+          track2.style.transform = `translate3d(${pos2}px, 0, 0)`;
+
+          requestAnimationFrame(tickMarquee);
+        }
+
+        requestAnimationFrame(tickMarquee);
+      }
+
+      /* ---------------------------------------------------------
+         6. SCROLL-SCRUBBED WORD-BY-WORD MANIFESTO
+      --------------------------------------------------------- */
+      function initManifestoScrub() {
+        const container = document.getElementById('manifesto-text');
+        if (!container) return;
+
+        const rawText = container.textContent.trim();
+        const words = rawText.split(/\s+/);
+        container.innerHTML = words
+          .map((w) => `<span class="manifesto-word">${w}</span>`)
+          .join(' ');
+
+        const wordSpans = Array.from(container.querySelectorAll('.manifesto-word'));
+
+        function updateManifestoWords() {
+          const rect = container.getBoundingClientRect();
+          const vh = window.innerHeight;
+          // Progress from 0 when top enters 82% vh to 1 when bottom reaches 35% vh
+          const start = vh * 0.84;
+          const end = vh * 0.25;
+          const totalDistance = rect.height + (start - end);
+          const scrolled = start - rect.top;
+          const progress = Math.min(1, Math.max(0, scrolled / totalDistance));
+
+          const activeFloat = progress * wordSpans.length;
+          for (let i = 0; i < wordSpans.length; i++) {
+            const diff = activeFloat - i;
+            if (diff >= 1) {
+              wordSpans[i].style.opacity = '1';
+            } else if (diff <= 0) {
+              wordSpans[i].style.opacity = '0.18';
+            } else {
+              wordSpans[i].style.opacity = (0.18 + diff * 0.82).toFixed(3);
+            }
+          }
+        }
+
+        window.addEventListener('scroll', updateManifestoWords, { passive: true });
+        window.addEventListener('resize', updateManifestoWords);
+        updateManifestoWords();
+      }
+
+      /* ---------------------------------------------------------
+         7. STICKY HORIZONTAL SCROLL SHOWCASE ('THE FOUR WINGS')
+      --------------------------------------------------------- */
+      function initWingsShowcase() {
+        const wrapper = document.getElementById('wings-scroll-wrapper');
+        const track = document.getElementById('wings-track');
+        const progressBar = document.getElementById('wings-progress-bar');
+        const indexDisplay = document.getElementById('wing-current-index');
+        const prevBtn = document.getElementById('wings-prev-btn');
+        const nextBtn = document.getElementById('wings-next-btn');
+        const pills = document.querySelectorAll('.wing-pill');
+
+        if (!wrapper || !track) return;
+
+        let activeWing = 0;
+        const totalWings = 4;
+
+        function setWingIndicators(index) {
+          activeWing = Math.max(0, Math.min(totalWings - 1, index));
+          if (indexDisplay) {
+            indexDisplay.textContent = String(activeWing + 1).padStart(2, '0');
+          }
+          if (progressBar) {
+            progressBar.style.width = `${((activeWing + 1) / totalWings) * 100}%`;
+          }
+          pills.forEach((pill, idx) => {
+            if (idx === activeWing) {
+              pill.classList.add('border-ember', 'bg-ember/15', 'text-white');
+              pill.classList.remove('border-white/10', 'text-white/50');
+            } else {
+              pill.classList.remove('border-ember', 'bg-ember/15', 'text-white');
+              pill.classList.add('border-white/10', 'text-white/50');
+            }
+          });
+        }
+
+        function handleWingsScroll() {
+          if (window.innerWidth < 1024) {
+            track.style.transform = 'translate3d(0, 0, 0)';
+            return;
+          }
+          const rect = wrapper.getBoundingClientRect();
+          const maxScroll = wrapper.offsetHeight - window.innerHeight;
+          if (maxScroll <= 0) return;
+
+          const scrolled = Math.min(maxScroll, Math.max(0, -rect.top));
+          const progress = scrolled / maxScroll;
+          const maxTranslate = Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+          const tx = -progress * maxTranslate;
+
+          track.style.transform = `translate3d(${tx}px, 0, 0)`;
+
+          const approxIdx = Math.min(totalWings - 1, Math.floor(progress * totalWings));
+          setWingIndicators(approxIdx);
+        }
+
+        function jumpToWing(idx) {
+          const targetIdx = Math.max(0, Math.min(totalWings - 1, idx));
+          setWingIndicators(targetIdx);
+
+          if (window.innerWidth >= 1024) {
+            const wrapperTop = wrapper.offsetTop;
+            const maxScroll = wrapper.offsetHeight - window.innerHeight;
+            const targetScroll = wrapperTop + (targetIdx / (totalWings - 1)) * maxScroll;
+            window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+          } else {
+            const cards = track.querySelectorAll('.wing-card');
+            if (cards[targetIdx]) {
+              cards[targetIdx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          }
+        }
+
+        window.addEventListener('scroll', handleWingsScroll, { passive: true });
+        window.addEventListener('resize', handleWingsScroll);
+
+        if (prevBtn) prevBtn.addEventListener('click', () => jumpToWing(activeWing - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => jumpToWing(activeWing + 1));
+        pills.forEach((pill) => {
+          pill.addEventListener('click', () => {
+            const idx = parseInt(pill.getAttribute('data-wing-jump'), 10);
+            jumpToWing(idx);
+          });
+        });
+
+        handleWingsScroll();
+      }
+
+      /* ---------------------------------------------------------
+         8. 3D PERSPECTIVE TILT, SPOTLIGHT & ANIMATED STAT COUNTERS
+      --------------------------------------------------------- */
+      function initBentoAndStats() {
+        const cards = document.querySelectorAll('.bento-card');
+        const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+        if (isFinePointer) {
+          cards.forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+              const rect = card.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+
+              card.style.setProperty('--mouse-x', `${x}px`);
+              card.style.setProperty('--mouse-y', `${y}px`);
+
+              const centerX = rect.width / 2;
+              const centerY = rect.height / 2;
+              const rotateX = ((y - centerY) / centerY) * -4.5;
+              const rotateY = ((x - centerX) / centerX) * 4.5;
+
+              card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+              card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+            });
+          });
+        }
+
+        // Animated Number Counters on Scroll
+        const grid = document.getElementById('stats-trigger-grid');
+        const counters = document.querySelectorAll('.stat-counter');
+        let animated = false;
+
+        function animateCounters() {
+          if (animated) return;
+          animated = true;
+
+          counters.forEach((counter) => {
+            const target = parseInt(counter.getAttribute('data-target'), 10);
+            const duration = 1600;
+            const start = performance.now();
+
+            function step(now) {
+              const elapsed = now - start;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 4);
+              const val = Math.round(eased * target);
+              counter.textContent = val.toLocaleString('en-US');
+              if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+          });
+        }
+
+        if (grid && 'IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              if (entries[0].isIntersecting) {
+                animateCounters();
+                observer.disconnect();
+              }
+            },
+            { threshold: 0.25 }
+          );
+          observer.observe(grid);
+        } else {
+          animateCounters();
+        }
+      }
+
+      /* ---------------------------------------------------------
+         9. FILTERABLE CURATED CLUB PROGRAMMING ('WEEKLY LEDGER')
+      --------------------------------------------------------- */
+      function initWeeklyLedger() {
+        const filterBtns = document.querySelectorAll('.ledger-filter-btn');
+        const cards = document.querySelectorAll('.ledger-card');
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const category = btn.getAttribute('data-filter');
+
+            filterBtns.forEach((b) => {
+              b.classList.remove('is-active', 'bg-obsidian', 'text-alabaster');
+              b.classList.add('border', 'border-obsidian/20', 'text-obsidian/75');
+            });
+            btn.classList.add('is-active', 'bg-obsidian', 'text-alabaster');
+            btn.classList.remove('border', 'border-obsidian/20', 'text-obsidian/75');
+
+            cards.forEach((card) => {
+              const cardCat = card.getAttribute('data-category');
+              if (category === 'ALL' || cardCat === category) {
+                card.classList.remove('is-filtered-out');
+              } else {
+                card.classList.add('is-filtered-out');
+              }
+            });
+          });
+        });
+      }
+
+      /* ---------------------------------------------------------
+         10. MEMBERSHIP BILLING TOGGLE & MULTI-STEP APPLICATION MODAL
+      --------------------------------------------------------- */
+      function initMembershipAndModal() {
+        // Billing Toggle with Smooth Price Tweening
+        const annualBtn = document.getElementById('billing-annual-btn');
+        const foundingBtn = document.getElementById('billing-founding-btn');
+        const billingNote = document.getElementById('billing-note');
+        const priceEls = document.querySelectorAll('.tier-price');
+        const initEls = document.querySelectorAll('.tier-initiation');
+
+        function tweenPrice(el, targetVal) {
+          const startVal = parseInt(el.textContent.replace(/,/g, ''), 10) || 0;
+          const duration = 420;
+          const start = performance.now();
+
+          function frame(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const current = Math.round(startVal + (targetVal - startVal) * eased);
+            el.textContent = current.toLocaleString('en-US');
+            if (p < 1) requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        }
+
+        function setBillingMode(mode) {
+          const isFounding = mode === 'founding';
+          if (isFounding) {
+            foundingBtn.classList.add('bg-ember', 'text-obsidian', 'font-medium');
+            foundingBtn.classList.remove('text-white/70');
+            annualBtn.classList.remove('bg-white', 'text-obsidian', 'font-medium');
+            annualBtn.classList.add('text-white/70');
+            if (billingNote) {
+              billingNote.textContent = '3-YEAR FOUNDING RATE LOCK &bull; INITIATION FEE WAIVED';
+            }
+          } else {
+            annualBtn.classList.add('bg-white', 'text-obsidian', 'font-medium');
+            annualBtn.classList.remove('text-white/70');
+            foundingBtn.classList.remove('bg-ember', 'text-obsidian', 'font-medium');
+            foundingBtn.classList.add('text-white/70');
+            if (billingNote) {
+              billingNote.textContent = 'STANDARD ANNUAL RATE &bull; INITIATION FEE APPLIES';
+            }
+          }
+
+          priceEls.forEach((el) => {
+            const target = parseInt(el.getAttribute(isFounding ? 'data-founding' : 'data-annual'), 10);
+            tweenPrice(el, target);
+          });
+
+          if (initEls[0]) {
+            initEls[0].textContent = isFounding
+              ? 'INITIATION WAIVED ($1,500 SAVINGS)'
+              : '$1,500 ONE-TIME INITIATION';
+          }
+          if (initEls[1]) {
+            initEls[1].textContent = isFounding
+              ? '$2,500 INITIATION WAIVED + CHARTER LOCK'
+              : '$2,500 INITIATION (WAIVED ON FOUNDING LOCK)';
+          }
+        }
+
+        if (annualBtn) annualBtn.addEventListener('click', () => setBillingMode('annual'));
+        if (foundingBtn) foundingBtn.addEventListener('click', () => setBillingMode('founding'));
+
+        // Multi-Step Modal Controller
+        const modal = document.getElementById('sparc-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const doneModalBtn = document.getElementById('done-modal-btn');
+        const modalKicker = document.getElementById('modal-kicker');
+        const modalTitle = document.getElementById('modal-title');
+        const modalStepBar = document.getElementById('modal-step-bar');
+        const steps = document.querySelectorAll('.modal-step');
+        const receiptView = document.getElementById('modal-receipt');
+        const form = document.getElementById('application-form');
+
+        let currentStep = 1;
+
+        function goToStep(stepNum) {
+          currentStep = stepNum;
+          receiptView.classList.add('hidden');
+          steps.forEach((s) => {
+            s.classList.toggle('hidden', parseInt(s.getAttribute('data-step'), 10) !== stepNum);
+          });
+          modalKicker.textContent = `ADMISSIONS COMMITTEE \u2022 STEP 0${stepNum} OF 03`;
+          modalStepBar.style.width = `${(stepNum / 3) * 100}%`;
+        }
+
+        function openModal(options = {}) {
+          if (!modal) return;
+          goToStep(1);
+
+          if (options.tier) {
+            const radio = form.querySelector(`input[name="tier"][value="${options.tier}"]`);
+            if (radio) radio.checked = true;
+          }
+
+          if (options.mode === 'tour') {
+            modalTitle.textContent = 'Schedule Private Sanctuary Tour';
+            goToStep(2);
+          } else if (options.eventTitle) {
+            modalTitle.textContent = 'Ledger Event Seat Reservation';
+            const slotSelect = document.getElementById('app-tour-slot');
+            const noteArea = document.getElementById('app-note');
+            if (slotSelect) slotSelect.value = 'Ledger Event RSVP Only';
+            if (noteArea) noteArea.value = `RSVP Request: ${options.eventTitle}`;
+            goToStep(2);
+          } else {
+            modalTitle.textContent = 'Founding Membership Dossier';
+          }
+
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+          if (!modal) return;
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            const mode = trigger.getAttribute('data-open-modal');
+            const tier = trigger.getAttribute('data-tier');
+            openModal({ mode, tier });
+          });
+        });
+
+        document.querySelectorAll('[data-rsvp-event]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const eventTitle = btn.getAttribute('data-rsvp-event');
+            openModal({ eventTitle });
+          });
+        });
+
+        if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+        if (doneModalBtn) doneModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeModal();
+          }
+        });
+
+        // Step Navigation
+        document.getElementById('modal-next-1')?.addEventListener('click', () => goToStep(2));
+
+        document.getElementById('modal-next-2')?.addEventListener('click', () => {
+          const nameVal = document.getElementById('app-name').value.trim();
+          const emailVal = document.getElementById('app-email').value.trim();
+          const roleVal = document.getElementById('app-role').value.trim();
+          const errEl = document.getElementById('step2-error');
+
+          if (!nameVal || !emailVal || !emailVal.includes('@') || !roleVal) {
+            errEl.classList.remove('hidden');
+            return;
+          }
+          errEl.classList.add('hidden');
+          goToStep(3);
+        });
+
+        document.querySelectorAll('[data-prev-step]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = parseInt(btn.getAttribute('data-prev-step'), 10);
+            goToStep(target);
+          });
+        });
+
+        // Final Submission & Confirmation Receipt
+        form?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameVal = document.getElementById('app-name').value.trim() || 'Guest';
+          const selectedTier = form.querySelector('input[name="tier"]:checked')?.value || 'FOUNDER';
+          const slotVal = document.getElementById('app-tour-slot').value;
+          const randomNum = Math.floor(100 + Math.random() * 899);
+          const refCode = `SPRC-2026-${randomNum}`;
+
+          document.getElementById('receipt-name').textContent = nameVal.split(' ')[0];
+          document.getElementById('receipt-code').textContent = refCode;
+          document.getElementById('receipt-tier').textContent = selectedTier;
+          document.getElementById('receipt-slot').textContent = slotVal;
+
+          steps.forEach((s) => s.classList.add('hidden'));
+          receiptView.classList.remove('hidden');
+          modalKicker.textContent = 'TRANSMISSION COMPLETE \u2022 CONFIRMED';
+          modalStepBar.style.width = '100%';
+        });
+
+        // Copy Reference ID via document.execCommand('copy')
+        document.getElementById('copy-dossier-btn')?.addEventListener('click', () => {
+          const code = document.getElementById('receipt-code').textContent;
+          const tempInput = document.createElement('input');
+          tempInput.value = code;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast(`COPIED ${code} TO CLIPBOARD`);
+          } catch (err) {
+            showToast(`REFERENCE: ${code}`);
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         11. FOOTER LIVE CLOCK, DISPATCH NEWSLETTER & MOBILE DRAWER
+      --------------------------------------------------------- */
+      function initFooterAndMobileNav() {
+        // Live Club Local Clock (America/New_York)
+        const clockEl = document.getElementById('club-live-clock');
+        function updateClock() {
+          if (!clockEl) return;
+          try {
+            const now = new Date();
+            const formatter = new Intl.DateTimeFormat('en-US', {
+              timeZone: 'America/New_York',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hour12: false,
+            });
+            const hourFormatter = new Intl.DateTimeFormat('en-US', {
+              timeZone: 'America/New_York',
+              hour: 'numeric',
+              hour12: false,
+            });
+            const hr = parseInt(hourFormatter.format(now), 10);
+            const status = hr >= 6 || hr < 2 ? 'SANCTUARY OPEN' : 'QUIET HOURS';
+            clockEl.textContent = `${formatter.format(now)} NYC \u2022 ${status}`;
+          } catch (e) {
+            const d = new Date();
+            clockEl.textContent = `${d.toTimeString().slice(0, 8)} \u2022 SANCTUARY OPEN`;
+          }
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // Private Dispatch Newsletter Micro-Interaction
+        const dispatchForm = document.getElementById('dispatch-form');
+        const dispatchInput = document.getElementById('dispatch-email');
+        const dispatchFeedback = document.getElementById('dispatch-feedback');
+
+        dispatchForm?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = dispatchInput.value.trim();
+          if (!val || !val.includes('@')) {
+            dispatchFeedback.textContent = 'PLEASE ENTER A VALID EMAIL ADDRESS.';
+            dispatchFeedback.classList.add('text-ember');
+            return;
+          }
+          dispatchFeedback.classList.remove('text-ember');
+          dispatchFeedback.classList.add('text-gold');
+          dispatchFeedback.textContent = `REGISTERED ${val.toUpperCase()} FOR EQUINOX DISPATCHES.`;
+          dispatchInput.value = '';
+          showToast('SUBSCRIBED TO PRIVATE DISPATCH');
+        });
+
+        // Magnetic Back-To-Top
+        document.getElementById('back-to-top-btn')?.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Mobile Navigation Drawer
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const drawer = document.getElementById('mobile-drawer');
+        const burgerTop = document.getElementById('burger-top');
+        const burgerBot = document.getElementById('burger-bot');
+
+        function toggleMobileDrawer(forceClose = false) {
+          if (!drawer || !menuBtn) return;
+          const isOpen = !drawer.classList.contains('hidden');
+          const shouldOpen = forceClose ? false : !isOpen;
+
+          if (shouldOpen) {
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+            menuBtn.setAttribute('aria-expanded', 'true');
+            burgerTop.style.transform = 'translateY(3.5px) rotate(45deg)';
+            burgerBot.style.transform = 'translateY(-3.5px) rotate(-45deg)';
+          } else {
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            burgerTop.style.transform = '';
+            burgerBot.style.transform = '';
+          }
+        }
+
+        menuBtn?.addEventListener('click', () => toggleMobileDrawer());
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => toggleMobileDrawer(true));
+        });
+      }
+
+      /* ---------------------------------------------------------
+         INITIALIZE ALL SYSTEMS ON DOM READY
+      --------------------------------------------------------- */
+      window.addEventListener('DOMContentLoaded', () => {
+        initPreloader();
+        initCustomCursor();
+        initScrollHUD();
+        initHeroCanvas();
+        initVelocityMarquee();
+        initManifestoScrub();
+        initWingsShowcase();
+        initBentoAndStats();
+        initWeeklyLedger();
+        initMembershipAndModal();
+        initFooterAndMobileNav();
+      });
+    })();
+  </script>
+</body>
+</html>
